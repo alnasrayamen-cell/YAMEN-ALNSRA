@@ -1,80 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YAMENNASRA 🕸️ | Premium Swimwear & Underwear</title>
-<link rel="stylesheet" href="style.css"></head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YAMENNASRA — Global Style</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body>
-<div id="authGate">
-  <div class="auth-card">
-    <div class="logo">YAMENNASRA 🕸️</div><p class="sub">smart mobile Application</p>
-    <h2 id="authTitle">Welcome Back</h2>
-    <div class="tabs"><button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button><button id="tabSignup" onclick="switchAuth('signup')">Create Account</button></div>
-    <div id="signupFields" style="display:none">
-      <input id="regName" placeholder="Full Name *">
-      <input id="regPhone" placeholder="Phone Number *">
-    </div>
-    <input id="authUser" placeholder="Username / Phone">
-    <input id="authPass" type="password" placeholder="Password *">
-    <div id="confirmWrap" style="display:none"><input id="authConfirm" type="password" placeholder="Confirm Password *"></div>
-    <button class="primary" onclick="handleAuth()">Continue →</button>
-    <p class="hint" id="authHint">Admin? Use yamen / yamenms1</p>
-    <p class="hint">By continuing you agree to our terms.</p>
-  </div>
-</div>
-
-<div id="app" style="display:none">
-<header class="topbar">
-  <div class="brand"><span class="logo2">YAMENNASRA 🕸️</span><small>smart mobile Application • Premium Store</small></div>
-  <div class="top-actions">
-    <span id="welcomeUser"></span>
-    <button onclick="openSettings()">⚙️ Settings</button>
-    <button onclick="openCart()">🛒 Cart <b id="cartCount">0</b></button>
-    <button class="ghost" onclick="logout()">Logout</button>
-  </div>
-</header>
-<section class="hero">
-  <div><span class="badge">🌍 WORLDWIDE COLLECTION 2026</span><h1>Premium Swimwear<br>& Underwear</h1><p>Global styles. Premium cotton. Fast drying. Perfect fit for everyone.</p>
-  <div class="hero-stats"><div><b>48+</b><span>Products</span></div><div><b>4.9★</b><span>Rating</span></div><div><b>1200+</b><span>Customers</span></div></div></div>
-  <div class="hero-visual">🏖️<span>SUMMER<br>2026</span></div>
-</section>
-<div class="toolbar">
-  <div class="cats">
-    <button class="active" onclick="setCat('all',this)">All</button>
-    <button onclick="setCat('men-swim',this)">Men Swim</button>
-    <button onclick="setCat('women-swim',this)">Women Swim</button>
-    <button onclick="setCat('men-under',this)">Men Underwear</button>
-    <button onclick="setCat('women-under',this)">Women Underwear</button>
-    <button onclick="setCat('kids',this)">Kids</button>
-    <button onclick="setCat('accessories',this)">Accessories</button>
-  </div>
-  <input id="searchInput" oninput="render()" placeholder="Search products...">
-  <select id="sortSelect" onchange="render()"><option value="feat">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Top Rated</option></select>
-</div>
-<main id="grid"></main>
-<section class="trust"><div>✅ 100% Cotton</div><div>🚚 Fast Delivery</div><div>↩️ Easy Returns</div><div>🔒 Secure Payment</div></section>
-
-<div id="settingsModal" class="modal" style="display:none"><div class="box">
-  <h3>⚙️ Settings</h3>
-  <label>Language / اللغة</label><select id="setLang" onchange="changeLang(this.value)"><option value="en">English</option><option value="ar">العربية</option></select>
-  <label>Currency</label><select id="setCurr" onchange="changeCurrency(this.value)"><option value="₪">₪ ILS</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="JD">JD Jordanian Dinar</option></select>
-  <label>Theme</label><select id="setTheme" onchange="changeTheme(this.value)"><option value="light">Light</option><option value="dark">Dark</option><option value="blue">Ocean Blue</option></select>
-  <label>Your Name</label><input id="setName">
-  <label>Your Phone</label><input id="setPhone">
-  <label>Change Password</label><input id="setPass" type="password" placeholder="New password">
-  <button class="primary" onclick="saveSettings()">Save Settings</button>
-  <button onclick="closeSettings()">Close</button>
-  <hr><p><a href="admin-login.html">🔐 Admin Panel</a></p>
-</div></div>
-
-<div id="cartModal" class="modal" style="display:none"><div class="box">
-  <h3>🛒 Your Cart</h3><div id="cartList"></div>
-  <p>Total: <b id="cartTotal">0</b></p>
-  <input id="shipCity" placeholder="City">
-  <input id="shipAddress" placeholder="Full Address">
-  <select id="payMethod"><option>Cash on Delivery</option><option>Card</option><option>WhatsApp Order</option></select>
-  <button class="primary" onclick="checkout()">Confirm Order →</button><button onclick="closeCart()">Close</button>
-</div></div>
-<footer>© 2026 YAMENNASRA 🕸️ - smart mobile Application - Made by Yamen Al-Nasra - All Rights Reserved</footer>
-</div>
-<script src="app.js"></script>
-</body></html>
+<div id="auth" class="auth"><div class="auth-photo"><b class="logo">YN<span>.</span></b><div><small>THE GLOBAL EDIT</small><h1>Find your<br><i>own</i> statement.</h1><p>Curated pieces. Global inspiration. Your signature style.</p></div><small>YAMENNASRA STUDIO · 2026</small></div><div class="auth-form"><b class="mobile-logo">YN<span>.</span> <small>YAMENNASRA</small></b><small class="eyebrow" id="authEyebrow">WELCOME BACK</small><h2 id="authTitle">Sign in to your world.</h2><p class="muted" id="authSub">Your next favorite look is waiting.</p><div class="tabs"><button id="loginTab" class="selected">Sign in</button><button id="registerTab">Create account</button></div><form id="authForm"><label id="nameWrap" hidden>Full name<input id="name" autocomplete="name" placeholder="Your full name"></label><label>Mobile number<input id="phone" type="tel" required placeholder="+970 5X XXX XXXX"></label><label>Password<input id="password" type="password" required minlength="8" placeholder="At least 8 characters"></label><label id="confirmWrap" hidden>Confirm password<input id="confirm" type="password" placeholder="Re-enter password"></label><p id="authError" class="error"></p><button class="primary full" id="authSubmit">Sign in ↗</button></form><p class="fine">By continuing, you agree to our Terms of Service and Privacy Policy.</p></div></div>
+<div id="store" hidden><div class="announcement" id="announcement">Complimentary shipping on orders over $150 ✦</div><header><button class="menu" id="menu">☰</button><a class="wordmark" href="#">YAMENNASRA<span>.</span></a><nav id="nav"><a href="#shop" data-cat="All">New arrivals</a><a href="#shop" data-cat="Women">Women</a><a href="#shop" data-cat="Men">Men</a><a href="#shop" data-cat="Accessories">Accessories</a><a href="#story">Our story</a></nav><div class="actions"><button id="searchBtn">⌕</button><button id="accountBtn">♙</button><button id="bagBtn">Bag <b id="bagCount">0</b></button></div></header>
+<main><section class="hero"><div class="hero-bg"></div><div class="hero-copy"><small>THE GLOBAL EDIT · 2026</small><h1>Wear the<br><i>unexpected.</i></h1><p>Distinctive essentials and considered pieces<br>for wherever life takes you.</p><a class="light-btn" href="#shop">Explore collection ↗</a></div><span class="hero-no">01 — 04</span></section><div class="ticker">DESIGNED TO BE DIFFERENT　✳　MADE FOR EVERYWHERE　✳　YOUR STYLE, YOUR STORY　✳</div>
+<section id="shop" class="section"><div class="section-title"><div><small class="eyebrow">CURATED FOR YOU</small><h2>Shop the collection<span>.</span></h2></div><a href="#shop" class="under">View all pieces ↗</a></div><div class="tools"><div id="chips" class="chips"><button class="chip selected" data-cat="All">All pieces</button><button class="chip" data-cat="Women">Women</button><button class="chip" data-cat="Men">Men</button><button class="chip" data-cat="Accessories">Accessories</button></div><div class="filters"><input id="search" placeholder="Search pieces..."><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div id="products" class="products"></div></section>
+<section id="story" class="editorial"><div class="editorial-photo"></div><div class="editorial-copy"><small class="eyebrow">MORE THAN A LABEL</small><h2>Style has<br>no borders.</h2><p>We bring together silhouettes, textures and ideas from around the world. Thoughtfully selected. Effortlessly worn.</p><a class="under" href="#shop">Discover our point of view ↗</a></div></section>
+<section class="newsletter"><small class="eyebrow">THE YN LETTER</small><h2>A little inspiration<br>in your inbox.</h2><form id="newsletter"><input type="email" required placeholder="Your email address"><button>Join us ↗</button></form><p id="newsMsg">New collections, considered edits and exclusive first looks.</p></section></main><footer><div><a class="wordmark" href="#">YAMENNASRA<span>.</span></a><p>Wear what moves you.</p></div><nav><a href="#shop">Shop</a><a href="#story">About</a><a href="mailto:hello@example.com">Contact</a><a href="admin.html">Admin</a></nav><small>© 2026 YAMENNASRA STUDIO · MADE FOR YOUR EVERYWHERE</small></footer></div>
+<div id="shade" class="shade"></div><aside id="cart" class="cart"><div class="cart-head"><h3>Your bag <small id="cartCount">(0)</small></h3><button id="closeCart">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div><span>Subtotal</span><b id="subtotal">$0.00</b></div><p>Shipping and taxes calculated at checkout.</p><button id="checkout" class="primary full">Continue to checkout ↗</button></div></aside>
+<div id="settingsShade" class="settings-shade"><section class="settings"><div class="cart-head"><div><small class="eyebrow">YOUR EXPERIENCE</small><h3>Preferences</h3></div><button id="closeSettings">×</button></div><label>Language<select id="language"><option value="en">English</option><option value="ar">العربية</option></select></label><label>Currency<select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>ILS</option><option>JOD</option></select></label><label>Appearance<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><button id="savePrefs" class="primary full">Save preferences</button><button id="signout" class="signout">Sign out</button></section></div><div id="toast" class="toast"></div><script src="app.js"></script></body></html>
