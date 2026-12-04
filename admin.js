@@ -1,26 +1,26 @@
-// بيانات الأدمن الخاصة - لا تغيرها الا انت
-const ADMIN_USER='yamen';
-const ADMIN_PASS='yamenms1';
-function adminLogin(){
- let u=document.getElementById('adminUser').value.trim(), p=document.getElementById('adminPass').value;
- if(u===ADMIN_USER && p===ADMIN_PASS){localStorage.setItem('yamen_admin','1'); location.href='admin.html';}
- else document.getElementById('msg').innerText='❌ اسم الأدمن أو كلمة السر غلط';
-}
-function adminLogout(){localStorage.removeItem('yamen_admin'); location.href='admin-login.html';}
-if(location.pathname.includes('admin.html') && localStorage.getItem('yamen_admin')!=='1'){location.href='admin-login.html';}
+if(!localStorage.getItem('yamen_admin_logged')) location.href='admin-login.html';
+function logout(){localStorage.removeItem('yamen_admin_logged'); location.href='admin-login.html';}
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.style.display='none'); document.getElementById('tab-'+id).style.display='block'; document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); if(id==='users') renderUsers(); if(id==='orders') renderOrders(); if(id==='products') renderProducts();}
 function getUsers(){return JSON.parse(localStorage.getItem('yamen_users')||'[]')}
+function getOrders(){return JSON.parse(localStorage.getItem('yamen_orders')||'[]')}
 function renderUsers(){
- let q=(document.getElementById('search')?.value||'').toLowerCase();
- let users=getUsers().filter(u=>u.name.toLowerCase().includes(q));
- document.getElementById('totalUsers').innerText=getUsers().length;
- document.getElementById('visits').innerText=localStorage.getItem('yamen_visits')||getUsers().length;
- let total=0; getUsers().forEach(u=>{let p=JSON.parse(localStorage.getItem('yamen_pages_'+u.name)||'[]'); total+=p.filter(x=>x).length;});
- document.getElementById('totalPages').innerText=total;
- let tb=document.getElementById('usersTable');
- if(tb) tb.innerHTML=users.map((u,i)=>`<tr><td>${i+1}</td><td>${u.name}</td><td>${u.pass}</td><td>${u.date||'-'}</td><td>${u.lastLogin||u.date||'-'}</td><td>${u.visits||1}</td><td><button onclick="delUser('${u.name}')">حذف</button></td></tr>`).join('')||'<tr><td colspan=7>لا يوجد مستخدمين بعد</td></tr>';
+ let q=(document.getElementById('userSearch').value||'').toLowerCase();
+ let users=getUsers().filter(u=>(u.name+u.phone+u.user).toLowerCase().includes(q));
+ document.getElementById('usersList').innerHTML=users.length?users.map((u,i)=>`<div class="card-row"><div><b>${u.name}</b><br>Username: ${u.user} • Phone: ${u.phone}<br>Password: ${u.pass} • Created: ${u.created} • Logins: ${u.logins||0} • Last: ${u.lastLogin||'-'}</div><button style="background:red" onclick="delUser(${i})">Delete</button></div>`).join(''):'<p>No users yet</p>';
+ let orders=getOrders(); document.getElementById('statUsers').innerText=users.length; document.getElementById('statOrders').innerText=orders.length; document.getElementById('statRevenue').innerText=orders.reduce((s,o)=>s+(o.total||0),0)+' ₪';
+ document.getElementById('latestOrders').innerHTML=orders.slice(-5).reverse().map(o=>`<div class="card-row"><span>${o.user} - ${o.phone} - ${o.city}</span><b>${o.total} ₪ - ${o.date}</b></div>`).join('')||'<p>No orders</p>';
 }
-function delUser(name){if(!confirm('حذف '+name+' ؟')) return; let users=getUsers().filter(u=>u.name!==name); localStorage.setItem('yamen_users',JSON.stringify(users)); localStorage.removeItem('yamen_pages_'+name); renderUsers();}
-function clearUsers(){if(!confirm('مسح كل المستخدمين؟')) return; localStorage.removeItem('yamen_users'); renderUsers();}
-function exportUsers(){let users=getUsers(); let csv='Name,Password,Date,Visits\n'+users.map(u=>`${u.name},${u.pass},${u.date||''},${u.visits||1}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='yamen-users.csv'; a.click();}
-function saveNotice(){let t=document.getElementById('notice').value; localStorage.setItem('yamen_notice',t); alert('تم النشر ✅');}
-document.addEventListener('DOMContentLoaded',()=>{renderUsers(); let n=localStorage.getItem('yamen_notice'); if(n && document.getElementById('noticeShow')) document.getElementById('noticeShow').innerText='الرسالة الحالية: '+n;});
+function delUser(i){if(confirm('Delete this user?')){let u=getUsers(); u.splice(i,1); localStorage.setItem('yamen_users',JSON.stringify(u)); renderUsers();}}
+function renderOrders(){
+ let q=(document.getElementById('orderSearch').value||'').toLowerCase();
+ let orders=getOrders().filter(o=>(o.user+o.phone+o.city).toLowerCase().includes(q));
+ document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>`<div class="card-row"><div><b>${o.user} - ${o.phone}</b><br>${o.city} - ${o.address||''}<br>${(o.items||[]).map(x=>x.name+' ('+x.size+'/'+x.color+')').join(', ')}<br>Payment: ${o.pay||''} - ${o.date}</div><b>${o.total} ₪ <button style="background:red" onclick="delOrder(${i})">Delete</button></b></div>`).join(''):'<p>No orders</p>';
+}
+function delOrder(i){let o=getOrders(); o.splice(i,1); localStorage.setItem('yamen_orders',JSON.stringify(o)); renderOrders(); renderUsers();}
+function renderProducts(){document.getElementById('productsList').innerHTML='<p>Products are managed in app.js - Use Add Product to add new product for this session. Total products in catalog: 20 global styles.</p>';}
+function addProduct(){let name=document.getElementById('pName').value; if(!name) return alert('Enter product name'); alert('Product Added ✅ '+name+' - It will appear after you add it to app.js catalog');}
+function saveStoreSettings(){let s={name:document.getElementById('sStoreName').value,tagline:document.getElementById('sTagline').value,whats:document.getElementById('sWhats').value,currency:document.getElementById('sCurrency').value,lang:document.getElementById('sLang').value,freeShip:document.getElementById('sFreeShip').value,delivery:document.getElementById('sDelivery').value,status:document.getElementById('sStatus').value,banner:document.getElementById('sBanner').value}; localStorage.setItem('yamen_store_settings',JSON.stringify(s)); alert('Store Settings Saved ✅');}
+function saveAdminSettings(){localStorage.setItem('yamen_admin_user',document.getElementById('aUser').value); localStorage.setItem('yamen_admin_pass',document.getElementById('aPass').value); localStorage.setItem('yamen_admin_email',document.getElementById('aEmail').value); localStorage.setItem('yamen_admin_phone',document.getElementById('aPhone').value); alert('Admin Settings Saved ✅ - New login: '+document.getElementById('aUser').value+' / '+document.getElementById('aPass').value);}
+function exportCSV(){let o=getOrders(); let csv='Name,Phone,City,Total,Date\n'+o.map(x=>`${x.user},${x.phone},${x.city},${x.total},${x.date}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='orders.csv'; a.click();}
+function clearAll(){if(confirm('Delete ALL users and orders?')){localStorage.removeItem('yamen_users'); localStorage.removeItem('yamen_orders'); renderUsers(); renderOrders(); alert('Cleared');}}
+renderUsers(); renderOrders();

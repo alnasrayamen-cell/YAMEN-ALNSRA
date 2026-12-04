@@ -1,9 +1,2 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دخول الأدمن الخاص - YAMENNASRA</title><link rel="stylesheet" href="admin.css"></head>
-<body class="login-body"><div class="login-box">
-<h1>YAMENNASRA 🕸️</h1><span class="badge">smart mobile Application</span>
-<h2>🔐 صفحة الأدمن الخاصة</h2><p>هذا الرابط خاص فيك فقط - لا تشاركه</p>
-<input id="adminUser" placeholder="اسم الأدمن"><input id="adminPass" type="password" placeholder="كلمة سر الأدمن">
-<button onclick="adminLogin()">دخول الأدمن</button><p id="msg"></p>
-<a href="index.html">⬅ العودة لموقع الرسم</a>
-</div><script src="admin.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Login - YAMENNASRA</title><link rel="stylesheet" href="admin.css"></head>
+<body class="admin-login-body"><div class="admin-card"><h1>YAMENNASRA 🕸️</h1><p>Admin Panel - Secure Login</p><input id="u" placeholder="Admin Username"><input id="p" type="password" placeholder="Admin Password"><button onclick="login()">Login to Dashboard →</button><p>Default: yamen / yamenms1</p><a href="index.html">← Back to Store</a></div><script>function login(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value; let saved=localStorage.getItem('yamen_admin_pass')||'yamenms1'; let savedUser=localStorage.getItem('yamen_admin_user')||'yamen'; if(u===savedUser&&p===saved){localStorage.setItem('yamen_admin_logged','1'); location.href='admin.html';} else alert('Wrong admin login');}</script></body></html>

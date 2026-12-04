@@ -1,13 +1,32 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الأدمن - YAMENNASRA</title><link rel="stylesheet" href="admin.css"></head>
-<body><header><div><h1>YAMENNASRA 🕸️ - لوحة الأدمن</h1><span>smart mobile Application</span></div><button onclick="adminLogout()">خروج</button></header>
-<main>
-<div class="stats">
-<div class="stat"><h3>👥 كل المسجلين</h3><p id="totalUsers">0</p></div>
-<div class="stat"><h3>👁️ زيارات اليوم</h3><p id="visits">0</p></div>
-<div class="stat"><h3>🎨 عدد الصفحات</h3><p id="totalPages">0</p></div>
-</div>
-<div class="box"><h3>🔍 بحث عن مستخدم</h3><input id="search" oninput="renderUsers()" placeholder="اكتب اسم المستخدم..."><button onclick="exportUsers()">⬇️ تصدير كل المستخدمين Excel / CSV</button><button onclick="clearUsers()">🗑️ مسح الكل</button></div>
-<div class="box"><h3>📋 كل الأشخاص الذين دخلوا وسجلوا</h3><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>كلمة السر</th><th>تاريخ التسجيل</th><th>آخر دخول</th><th>عدد الدخولات</th><th>حذف</th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
-<div class="box"><h3>📢 رسالة للمستخدمين</h3><input id="notice" placeholder="اكتب رسالة تظهر للكل..."><button onclick="saveNotice()">نشر</button><p id="noticeShow"></p></div>
-</main><script src="admin.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard - YAMENNASRA</title><link rel="stylesheet" href="admin.css"></head>
+<body><header class="admin-top"><h1>YAMENNASRA 🕸️ Admin</h1><div><button onclick="location.href='index.html'">View Store</button><button onclick="logout()">Logout</button></div></header>
+<div class="tabs"><button class="active" onclick="showTab('dash',this)">📊 Dashboard</button><button onclick="showTab('users',this)">👥 Users</button><button onclick="showTab('orders',this)">📦 Orders</button><button onclick="showTab('products',this)">🩳 Products</button><button onclick="showTab('settings',this)">⚙️ Store Settings</button><button onclick="showTab('adminSet',this)">🔐 Admin Settings</button></div>
+<section id="tab-dash" class="panel"><div class="stats"><div><b id="statUsers">0</b><span>Total Users</span></div><div><b id="statOrders">0</b><span>Total Orders</span></div><div><b id="statRevenue">0</b><span>Total Revenue</span></div><div><b id="statProducts">20</b><span>Products</span></div></div><h3>Latest Orders</h3><div id="latestOrders"></div></section>
+<section id="tab-users" class="panel" style="display:none"><input id="userSearch" oninput="renderUsers()" placeholder="Search users by name / phone..."><div id="usersList"></div></section>
+<section id="tab-orders" class="panel" style="display:none"><input id="orderSearch" oninput="renderOrders()" placeholder="Search orders..."><div id="ordersList"></div><button onclick="exportCSV()">Export Orders CSV</button></section>
+<section id="tab-products" class="panel" style="display:none"><h3>Add / Edit Product</h3><input id="pName" placeholder="Product Name"><input id="pPrice" type="number" placeholder="Price"><input id="pOld" type="number" placeholder="Old Price"><select id="pCat"><option value="men-swim">Men Swim</option><option value="women-swim">Women Swim</option><option value="men-under">Men Underwear</option><option value="women-under">Women Underwear</option><option value="kids">Kids</option><option value="accessories">Accessories</option></select><input id="pDesc" placeholder="Description"><button onclick="addProduct()">Add Product</button><div id="productsList"></div></section>
+<section id="tab-settings" class="panel" style="display:none">
+<h3>🏪 Store Settings - Control Everything</h3>
+<label>Store Name</label><input id="sStoreName" value="YAMENNASRA 🕸️">
+<label>Tagline</label><input id="sTagline" value="smart mobile Application">
+<label>WhatsApp Number</label><input id="sWhats" value="970599000000">
+<label>Currency</label><select id="sCurrency"><option>₪</option><option>$</option><option>€</option><option>JD</option></select>
+<label>Default Language</label><select id="sLang"><option value="en">English</option><option value="ar">Arabic</option></select>
+<label>Free Shipping Above</label><input id="sFreeShip" type="number" value="200">
+<label>Delivery Price</label><input id="sDelivery" type="number" value="20">
+<label>Store Status</label><select id="sStatus"><option>Open ✅</option><option>Closed ⛔</option></select>
+<label>Announcement Banner</label><input id="sBanner" placeholder="e.g. Summer Sale -20% 🎉">
+<button onclick="saveStoreSettings()">Save Store Settings</button>
+</section>
+<section id="tab-adminSet" class="panel" style="display:none">
+<h3>🔐 Admin Settings - Control Admin</h3>
+<label>Admin Username</label><input id="aUser" value="yamen">
+<label>Admin Password</label><input id="aPass" value="yamenms1">
+<label>Admin Email</label><input id="aEmail" placeholder="admin@yamennasra.com">
+<label>Admin Phone</label><input id="aPhone" placeholder="Phone">
+<label>Allow New Registrations</label><select id="aAllowReg"><option>Yes</option><option>No</option></select>
+<label>Show Admin Button in Store</label><select id="aShowBtn"><option>Yes</option><option>No</option></select>
+<button onclick="saveAdminSettings()">Save Admin Settings</button>
+<button style="background:red;color:white" onclick="clearAll()">⚠️ Delete All Users & Orders</button>
+</section>
+<script src="admin.js"></script></body></html>

@@ -1,59 +1,80 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YAMENNASRA 🕸️ | متجر - كلاسين ومايوهات</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAMENNASRA 🕸️ | Premium Swimwear & Underwear</title>
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top">
-  <div><h1>YAMENNASRA 🕸️</h1><span>smart mobile Application</span></div>
-  <div class="cart-btn" onclick="showCart()">🛒 السلة <b id="cartCount">0</b></div>
-</header>
-<div class="hero">
-  <h2>🏖️ متجر البحر - كلاسين ومايوهات</h2>
-  <p>خامات ممتازة - أسعار منيحة - توصيل سريع - كل المقاسات</p>
-  <div class="filters">
-    <button class="active" onclick="filterCat('all',this)">الكل</button>
-    <button onclick="filterCat('swim',this)">🩳 مايوهات</button>
-    <button onclick="filterCat('under',this)">👙 كلاسين</button>
-    <button onclick="filterCat('kids',this)">👶 أطفال</button>
-    <button onclick="filterCat('access',this)">🧢 إكسسوارات بحر</button>
-  </div>
-  <input id="search" oninput="render()" placeholder="🔍 دور على منتج...">
-</div>
-<main id="products"></main>
-
-<div id="cartModal" class="modal" style="display:none">
-  <div class="modal-box">
-    <h3>🛒 سلة التسوق</h3>
-    <div id="cartItems"></div>
-    <p>المجموع: <b id="total">0 ₪</b></p>
-    <input id="custName" placeholder="اسمك">
-    <input id="custPhone" placeholder="رقم جوالك">
-    <select id="custCity"><option>جنين</option><option>نابلس</option><option>رام الله</option><option>الخليل</option><option>طولكرم</option><option>قلقيلية</option><option>بيت لحم</option><option>أريحا</option></select>
-    <button class="buy" onclick="checkout()">✅ تأكيد الطلب واتساب</button>
-    <button onclick="closeCart()">إغلاق</button>
-  </div>
-</div>
-
-<div id="adminBtn" onclick="showAdmin()">🔐 أدمن</div>
-<div id="adminPanel" class="modal" style="display:none">
-  <div class="modal-box">
-    <h3>لوحة الأدمن - YAMENNASRA</h3>
-    <input id="adminUser" placeholder="اسم الأدمن">
-    <input id="adminPass" type="password" placeholder="كلمة السر">
-    <button onclick="adminLogin()">دخول</button>
-    <div id="adminContent" style="display:none">
-      <h4>كل الطلبات</h4><div id="ordersList"></div>
-      <button onclick="exportOrders()">تصدير الطلبات CSV</button>
+<div id="authGate">
+  <div class="auth-card">
+    <div class="logo">YAMENNASRA 🕸️</div><p class="sub">smart mobile Application</p>
+    <h2 id="authTitle">Welcome Back</h2>
+    <div class="tabs"><button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button><button id="tabSignup" onclick="switchAuth('signup')">Create Account</button></div>
+    <div id="signupFields" style="display:none">
+      <input id="regName" placeholder="Full Name *">
+      <input id="regPhone" placeholder="Phone Number *">
     </div>
-    <button onclick="closeAdmin()">إغلاق</button>
+    <input id="authUser" placeholder="Username / Phone">
+    <input id="authPass" type="password" placeholder="Password *">
+    <div id="confirmWrap" style="display:none"><input id="authConfirm" type="password" placeholder="Confirm Password *"></div>
+    <button class="primary" onclick="handleAuth()">Continue →</button>
+    <p class="hint" id="authHint">Admin? Use yamen / yamenms1</p>
+    <p class="hint">By continuing you agree to our terms.</p>
   </div>
 </div>
 
-<footer>© 2026 YAMENNASRA 🕸️ - smart mobile Application - صنع بواسطة يامن النصرة - جميع الحقوق محفوظة</footer>
+<div id="app" style="display:none">
+<header class="topbar">
+  <div class="brand"><span class="logo2">YAMENNASRA 🕸️</span><small>smart mobile Application • Premium Store</small></div>
+  <div class="top-actions">
+    <span id="welcomeUser"></span>
+    <button onclick="openSettings()">⚙️ Settings</button>
+    <button onclick="openCart()">🛒 Cart <b id="cartCount">0</b></button>
+    <button class="ghost" onclick="logout()">Logout</button>
+  </div>
+</header>
+<section class="hero">
+  <div><span class="badge">🌍 WORLDWIDE COLLECTION 2026</span><h1>Premium Swimwear<br>& Underwear</h1><p>Global styles. Premium cotton. Fast drying. Perfect fit for everyone.</p>
+  <div class="hero-stats"><div><b>48+</b><span>Products</span></div><div><b>4.9★</b><span>Rating</span></div><div><b>1200+</b><span>Customers</span></div></div></div>
+  <div class="hero-visual">🏖️<span>SUMMER<br>2026</span></div>
+</section>
+<div class="toolbar">
+  <div class="cats">
+    <button class="active" onclick="setCat('all',this)">All</button>
+    <button onclick="setCat('men-swim',this)">Men Swim</button>
+    <button onclick="setCat('women-swim',this)">Women Swim</button>
+    <button onclick="setCat('men-under',this)">Men Underwear</button>
+    <button onclick="setCat('women-under',this)">Women Underwear</button>
+    <button onclick="setCat('kids',this)">Kids</button>
+    <button onclick="setCat('accessories',this)">Accessories</button>
+  </div>
+  <input id="searchInput" oninput="render()" placeholder="Search products...">
+  <select id="sortSelect" onchange="render()"><option value="feat">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Top Rated</option></select>
+</div>
+<main id="grid"></main>
+<section class="trust"><div>✅ 100% Cotton</div><div>🚚 Fast Delivery</div><div>↩️ Easy Returns</div><div>🔒 Secure Payment</div></section>
+
+<div id="settingsModal" class="modal" style="display:none"><div class="box">
+  <h3>⚙️ Settings</h3>
+  <label>Language / اللغة</label><select id="setLang" onchange="changeLang(this.value)"><option value="en">English</option><option value="ar">العربية</option></select>
+  <label>Currency</label><select id="setCurr" onchange="changeCurrency(this.value)"><option value="₪">₪ ILS</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="JD">JD Jordanian Dinar</option></select>
+  <label>Theme</label><select id="setTheme" onchange="changeTheme(this.value)"><option value="light">Light</option><option value="dark">Dark</option><option value="blue">Ocean Blue</option></select>
+  <label>Your Name</label><input id="setName">
+  <label>Your Phone</label><input id="setPhone">
+  <label>Change Password</label><input id="setPass" type="password" placeholder="New password">
+  <button class="primary" onclick="saveSettings()">Save Settings</button>
+  <button onclick="closeSettings()">Close</button>
+  <hr><p><a href="admin-login.html">🔐 Admin Panel</a></p>
+</div></div>
+
+<div id="cartModal" class="modal" style="display:none"><div class="box">
+  <h3>🛒 Your Cart</h3><div id="cartList"></div>
+  <p>Total: <b id="cartTotal">0</b></p>
+  <input id="shipCity" placeholder="City">
+  <input id="shipAddress" placeholder="Full Address">
+  <select id="payMethod"><option>Cash on Delivery</option><option>Card</option><option>WhatsApp Order</option></select>
+  <button class="primary" onclick="checkout()">Confirm Order →</button><button onclick="closeCart()">Close</button>
+</div></div>
+<footer>© 2026 YAMENNASRA 🕸️ - smart mobile Application - Made by Yamen Al-Nasra - All Rights Reserved</footer>
+</div>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
