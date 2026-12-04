@@ -1,161 +1,68 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101322">
-  <title>YAMENNASRA Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAMENNASRA STUDIO</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <section id="authScreen" class="auth-screen">
-    <div class="auth-glow glow-one"></div>
-    <div class="auth-glow glow-two"></div>
+  <section id="auth" class="auth-screen">
     <div class="auth-card">
-      <div class="brand-mark">Y<span>✦</span></div>
-      <p class="eyebrow">CREATIVE SPACE</p>
+      <div class="logo">Y</div>
+      <small>YAMENNASRA STUDIO</small>
       <h1>مساحتك للإبداع</h1>
-      <p class="muted auth-sub">ارسم أفكارك، احفظ أعمالك، وارجع إلها بأي وقت.</p>
-      <div class="auth-tabs">
-        <button class="tab active" data-auth-tab="login">تسجيل الدخول</button>
-        <button class="tab" data-auth-tab="register">حساب جديد</button>
+      <p>ارسم أفكارك، احفظ أعمالك، وارجع إلها بأي وقت.</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="active">تسجيل الدخول</button>
+        <button id="registerTab">حساب جديد</button>
       </div>
-      <form id="loginForm" class="auth-form">
-        <label>اسم المستخدم<input id="loginUser" autocomplete="username" required minlength="3" placeholder="اسم المستخدم"></label>
-        <label>كلمة المرور<input id="loginPass" type="password" autocomplete="current-password" required placeholder="كلمة المرور"></label>
-        <button class="primary wide" type="submit">دخول إلى الاستوديو <span>←</span></button>
+
+      <form id="authForm">
+        <label>اسم المستخدم</label>
+        <input id="username" required minlength="3" autocomplete="username" placeholder="اسم المستخدم">
+
+        <label>كلمة المرور</label>
+        <input id="password" type="password" required minlength="4" autocomplete="current-password" placeholder="كلمة المرور">
+
+        <button class="main-btn" type="submit" id="submitAuth">دخول إلى المشروع</button>
+        <p id="authMessage" class="message"></p>
       </form>
-      <form id="registerForm" class="auth-form hidden">
-        <label>اسم المستخدم<input id="registerUser" autocomplete="username" required minlength="3" maxlength="24" placeholder="3 أحرف على الأقل"></label>
-        <label>كلمة المرور<input id="registerPass" type="password" autocomplete="new-password" required minlength="6" placeholder="6 أحرف على الأقل"></label>
-        <label>تأكيد كلمة المرور<input id="registerConfirm" type="password" required minlength="6" placeholder="أعد كتابة كلمة المرور"></label>
-        <button class="primary wide" type="submit">إنشاء حساب <span>←</span></button>
-      </form>
-      <p class="auth-foot">YAMENNASRA <span>•</span> DRAWING STUDIO</p>
+      <footer>YAMENNASRA • DRAWING STUDIO</footer>
     </div>
   </section>
 
-  <main id="app" class="app hidden">
+  <main id="studio" hidden>
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-mini">Y</div>
-        <div><b>YAMENNASRA</b><small>CREATIVE STUDIO</small></div>
-      </div>
-      <div class="doc-title">
-        <span class="live-dot"></span>
-        <input id="projectName" value="رسمتي الجديدة" aria-label="اسم المشروع">
-      </div>
-      <div class="top-actions">
-        <span id="saveStatus" class="save-status">تم الحفظ</span>
-        <button id="undoBtn" class="icon-btn" title="تراجع">↶</button>
-        <button id="redoBtn" class="icon-btn" title="إعادة">↷</button>
-        <button id="exportBtn" class="primary small">تصدير PNG</button>
-        <button id="logoutBtn" class="avatar" title="تسجيل الخروج">Y</button>
+      <div><b>YAMENNASRA</b> STUDIO</div>
+      <div>
+        <span id="welcome"></span>
+        <button id="logout">تسجيل الخروج</button>
       </div>
     </header>
 
-    <section class="workspace">
-      <aside class="left-panel panel">
-        <div class="panel-heading"><span>الأدوات</span><small>TOOLS</small></div>
-        <div class="tool-grid" id="toolGrid">
-          <button class="tool active" data-tool="pen"><span>✎</span><small>قلم</small></button>
-          <button class="tool" data-tool="brush"><span>〰</span><small>فرشاة</small></button>
-          <button class="tool" data-tool="marker"><span>▰</span><small>تحديد</small></button>
-          <button class="tool" data-tool="eraser"><span>◩</span><small>ممحاة</small></button>
-          <button class="tool" data-tool="line"><span>／</span><small>خط</small></button>
-          <button class="tool" data-tool="rect"><span>□</span><small>مستطيل</small></button>
-          <button class="tool" data-tool="circle"><span>◯</span><small>دائرة</small></button>
-          <button class="tool" data-tool="arrow"><span>➜</span><small>سهم</small></button>
-          <button class="tool" data-tool="text"><span>T</span><small>نص</small></button>
-          <button class="tool" data-tool="fill"><span>▨</span><small>تعبئة</small></button>
-        </div>
+    <nav class="toolbar">
+      <button data-tool="pen" class="selected">قلم</button>
+      <button data-tool="eraser">ممحاة</button>
+      <button data-tool="line">خط</button>
+      <button data-tool="rect">مربع</button>
+      <button data-tool="circle">دائرة</button>
+      <label>اللون <input id="color" type="color" value="#8b7cff"></label>
+      <label>الحجم <input id="size" type="range" min="1" max="40" value="6"></label>
+      <button id="undo">تراجع</button>
+      <button id="clear">مسح</button>
+      <button id="save">حفظ الرسم</button>
+      <button id="download">تنزيل PNG</button>
+    </nav>
 
-        <div class="panel-separator"></div>
-        <div class="panel-heading"><span>اللون</span><small>COLOR</small></div>
-        <div class="color-row">
-          <input id="colorPicker" type="color" value="#8b7cff">
-          <div><b id="colorHex">#8B7CFF</b><small>لون الرسم</small></div>
-        </div>
-        <div class="swatches" id="swatches">
-          <button style="--sw:#ffffff" data-color="#ffffff"></button>
-          <button style="--sw:#111827" data-color="#111827"></button>
-          <button style="--sw:#ff6b8a" data-color="#ff6b8a"></button>
-          <button style="--sw:#ffb454" data-color="#ffb454"></button>
-          <button style="--sw:#ffe66d" data-color="#ffe66d"></button>
-          <button style="--sw:#52d6a5" data-color="#52d6a5"></button>
-          <button style="--sw:#53b8ff" data-color="#53b8ff"></button>
-          <button style="--sw:#8b7cff" data-color="#8b7cff"></button>
-        </div>
-
-        <div class="panel-separator"></div>
-        <div class="panel-heading"><span>خصائص الأداة</span><small>SETTINGS</small></div>
-        <label class="setting-label">حجم الفرشاة <b id="sizeValue">6 px</b></label>
-        <input id="sizeRange" class="range" type="range" min="1" max="80" value="6">
-        <label class="setting-label">الشفافية <b id="opacityValue">100%</b></label>
-        <input id="opacityRange" class="range" type="range" min="5" max="100" value="100">
-        <label class="setting-label">نمط الخط</label>
-        <select id="lineStyle">
-          <option value="round">ناعم</option>
-          <option value="square">مربع</option>
-          <option value="dashed">متقطع</option>
-        </select>
-        <label class="check-setting"><input id="fillShape" type="checkbox"> تعبئة الأشكال</label>
-        <div class="panel-note">تلميح: استخدم الاختصارات لتعمل بسرعة أكبر.</div>
-      </aside>
-
-      <section class="canvas-area">
-        <div class="canvas-toolbar">
-          <div class="page-controls">
-            <button id="addPageBtn" class="subtle-btn">＋ صفحة</button>
-            <select id="pageSelect" aria-label="الصفحة"></select>
-          </div>
-          <div class="canvas-tools">
-            <button id="clearBtn" class="subtle-btn danger-text">مسح اللوحة</button>
-            <button id="zoomOut" class="subtle-btn">−</button>
-            <span id="zoomLabel">100%</span>
-            <button id="zoomIn" class="subtle-btn">＋</button>
-            <button id="fitBtn" class="subtle-btn">ملاءمة</button>
-          </div>
-        </div>
-        <div class="canvas-wrap" id="canvasWrap">
-          <div class="paper" id="paper">
-            <canvas id="drawCanvas" width="1800" height="1100"></canvas>
-          </div>
-        </div>
-        <div class="bottom-hint">
-          <span>⌘ Z للتراجع</span><span>•</span>
-          <span>اسحب للرسم على اللوحة</span>
-          <span class="hint-right">1800 × 1100 px</span>
-        </div>
-      </section>
-
-      <aside class="right-panel panel">
-        <div class="panel-heading"><span>مساحتي</span><small>MY SPACE</small></div>
-        <div class="user-card">
-          <div class="user-avatar" id="userAvatar">Y</div>
-          <div><b id="currentUser">مستخدم</b><small>مساحة العمل الخاصة</small></div>
-        </div>
-        <div class="panel-separator"></div>
-        <div class="panel-heading">
-          <span>مشاريعي</span>
-          <button id="newProjectBtn" class="mini-add">＋</button>
-        </div>
-        <div id="projectList" class="project-list"></div>
-        <div class="panel-separator"></div>
-        <div class="panel-heading"><span>إرشادات سريعة</span></div>
-        <div class="shortcut"><kbd>P</kbd><span>القلم</span></div>
-        <div class="shortcut"><kbd>E</kbd><span>الممحاة</span></div>
-        <div class="shortcut"><kbd>L</kbd><span>رسم خط</span></div>
-        <div class="shortcut"><kbd>T</kbd><span>إضافة نص</span></div>
-        <div class="shortcut"><kbd>⌘ Z</kbd><span>تراجع</span></div>
-        <div class="storage-note">يتم حفظ أعمالك تلقائياً على هذا المتصفح.</div>
-      </aside>
+    <section class="canvas-area">
+      <canvas id="drawCanvas" width="1600" height="900"></canvas>
     </section>
-    <div id="toast" class="toast"></div>
+    <p class="hint">YAMENNASRA STUDIO — مساحة إبداعك الخاصة</p>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
