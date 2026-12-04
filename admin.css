@@ -1,11 +1,10 @@
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui;background:#0f0f1a;color:white}
-.login-body{display:flex;align-items:center;justify-content:center;min-height:100vh}
-.login-box{background:#1e1e32;padding:30px;border-radius:20px;width:90%;max-width:380px;text-align:center}
-.login-box input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#111827;color:white}
-.login-box button,header button,.admin-box button{background:#7c3aed;color:white;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f0f1a;color:white}
+.login-body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#2563eb);padding:16px}
+.login-box{background:white;color:#111827;width:100%;max-width:400px;padding:28px;border-radius:22px;text-align:center}
+.login-box h1{color:#7c3aed;margin:0}.badge{background:#7c3aed;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
+.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:12px}
+.login-box button,header button,.box button{background:#7c3aed;color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;margin:4px}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:linear-gradient(90deg,#7c3aed,#2563eb)}
-.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px}
-.stat{background:#1e1e32;padding:20px;border-radius:16px;text-align:center}
-.admin-box{background:#1e1e32;margin:16px;padding:16px;border-radius:16px}
-.admin-box input,.admin-box textarea{width:100%;padding:10px;margin:6px 0;border-radius:10px;background:#111827;color:white;border:1px solid #333}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px}.stat{background:#1e1e32;padding:18px;border-radius:16px;text-align:center}
+.box{background:#1e1e32;margin:0 16px 16px;padding:16px;border-radius:16px}.box input{width:100%;padding:10px;border-radius:10px;background:#111827;color:white;border:1px solid #333;margin:6px 0}
+table{width:100%;border-collapse:collapse;background:#111827}th,td{padding:10px;border-bottom:1px solid #333;text-align:center}th{background:#7c3aed}
