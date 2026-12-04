@@ -3,68 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YAMENNASRA 🕸️ | smart mobile Application</title>
+<title>YAMENNASRA 🕸️ | smart mobile Application - رسم احترافي</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- شاشة الدخول / التسجيل -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-box">
+    <h1>YAMENNASRA 🕸️</h1>
+    <span class="badge">smart mobile Application</span>
+    <h2>🎨 موقع الرسم الاحترافي</h2>
+    <p>سجل دخولك عشان تبدأ ترسم</p>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" onclick="showAuth('login')">دخول</button>
+      <button id="tabRegister" onclick="showAuth('register')">تسجيل جديد</button>
+    </div>
+    <div id="auth-login">
+      <input id="loginName" placeholder="اسمك">
+      <input id="loginPass" type="password" placeholder="كلمة السر">
+      <button class="main-btn" onclick="doLogin()">دخول 🚀</button>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+    <div id="auth-register" style="display:none">
+      <input id="regName" placeholder="اسمك الكامل">
+      <input id="regPass" type="password" placeholder="كلمة السر">
+      <input id="regPass2" type="password" placeholder="تأكيد كلمة السر">
+      <button class="main-btn" onclick="doRegister()">تسجيل حساب جديد ✅</button>
+      <p id="regMsg" class="msg"></p>
+    </div>
+    <small>بتسجيلك انت توافق على حفظ اسمك في لوحة الأدمن</small>
+  </div>
+</div>
+
+<div id="mainApp" style="display:none">
 <header class="top">
-  <h1>YAMENNASRA 🕸️</h1>
-  <span>smart mobile Application</span>
-  <div class="nav">
-    <a href="index.html">الرئيسية</a>
-    <a href="admin-login.html">دخول الأدمن</a>
-    <a href="admin.html">لوحة التحكم</a>
+  <div>
+    <h1>YAMENNASRA 🕸️</h1>
+    <span>smart mobile Application</span>
+  </div>
+  <div class="user-info">
+    <b id="welcomeName">أهلا يامن</b>
+    <button onclick="logoutUser()">خروج</button>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <h2>أهلاً فيك في موقعي 🔥</h2>
-    <p>محرر أكواد + رسم + مشاريع - كله بمكان واحد، وبيشتغل على الجوال واللابتوب</p>
-    <div class="btns">
-      <button onclick="showTab('code')">💻 محرر الكود</button>
-      <button onclick="showTab('draw')">🎨 لوحة الرسم</button>
-      <button onclick="showTab('projects')">📁 مشاريعي</button>
-    </div>
-  </section>
+<div class="toolbar">
+  <div class="group"><label>🎨 اللون</label><input type="color" id="color" value="#7c3aed"><input type="color" id="fillColor" value="#ffffff" title="لون التعبئة"></div>
+  <div class="group"><label>🖌️ الحجم</label><input type="range" id="size" min="1" max="40" value="4"><span id="sizeVal">4</span></div>
+  <div class="group"><label>شفافية</label><input type="range" id="opacity" min="0.1" max="1" step="0.1" value="1"></div>
+  <div class="group"><label>تعبئة</label><select id="fillMode"><option value="stroke">بدون تعبئة</option><option value="fill">مع تعبئة</option><option value="both">حد + تعبئة</option></select></div>
+  <div class="group"><label>نوع الخط</label><select id="lineStyle"><option value="solid">عادي</option><option value="dashed">متقطع</option><option value="dotted">منقط</option></select></div>
+  <div class="group">
+    <button onclick="undo()">↩ تراجع</button>
+    <button onclick="redo()">↪ إعادة</button>
+    <button onclick="clearCanvas()">🗑️ مسح</button>
+    <button onclick="downloadDraw()">⬇️ حفظ PNG</button>
+    <button onclick="saveDraw()">💾 حفظ الرسمة</button>
+  </div>
+</div>
 
-  <section id="tab-code" class="card">
-    <div class="tabs">
-      <button class="tab active" onclick="switchEditor('html',this)">HTML</button>
-      <button class="tab" onclick="switchEditor('css',this)">CSS</button>
-      <button class="tab" onclick="switchEditor('js',this)">JS</button>
-      <button onclick="runCode()">▶ تشغيل</button>
-      <button onclick="saveProject()">💾 حفظ</button>
-    </div>
-    <textarea id="editor-html" placeholder="اكتب HTML هنا..."><h1>مرحبا يامن 🕸️</h1><p>هذا موقعك الخاص</p><button onclick="alert('أهلا!')">اضغط علي</button></textarea>
-    <textarea id="editor-css" style="display:none" placeholder="اكتب CSS هنا...">h1{color:#7c3aed;text-align:center} p{text-align:center} button{background:#7c3aed;color:white;padding:10px 20px;border:none;border-radius:10px}</textarea>
-    <textarea id="editor-js" style="display:none" placeholder="اكتب JS هنا...">console.log("YAMENNASRA جاهز");</textarea>
-    <iframe id="preview"></iframe>
-  </section>
+<div class="tools-bar">
+  <button class="tool active" data-tool="pen" onclick="setTool('pen',this)">✏️ قلم</button>
+  <button class="tool" data-tool="brush" onclick="setTool('brush',this)">🖌️ فرشاة</button>
+  <button class="tool" data-tool="marker" onclick="setTool('marker',this)">🖍️ تحديد</button>
+  <button class="tool" data-tool="eraser" onclick="setTool('eraser',this)">🧽 ممحاة</button>
+  <button class="tool" data-tool="line" onclick="setTool('line',this)">📏 خط</button>
+  <button class="tool" data-tool="square" onclick="setTool('square',this)">⬛ مربع</button>
+  <button class="tool" data-tool="rect" onclick="setTool('rect',this)">▭ مستطيل</button>
+  <button class="tool" data-tool="circle" onclick="setTool('circle',this)">⚪ دائرة</button>
+  <button class="tool" data-tool="ellipse" onclick="setTool('ellipse',this)">🥚 بيضاوي</button>
+  <button class="tool" data-tool="triangle" onclick="setTool('triangle',this)">🔺 مثلث</button>
+  <button class="tool" data-tool="star" onclick="setTool('star',this)">⭐ نجمة</button>
+  <button class="tool" data-tool="heart" onclick="setTool('heart',this)">❤️ قلب</button>
+  <button class="tool" data-tool="hexagon" onclick="setTool('hexagon',this)">⬣ سداسي</button>
+  <button class="tool" data-tool="diamond" onclick="setTool('diamond',this)">💎 معين</button>
+  <button class="tool" data-tool="text" onclick="setTool('text',this)">🔤 كتابة</button>
+</div>
 
-  <section id="tab-draw" class="card" style="display:none">
-    <div class="tools">
-      <input type="color" id="color" value="#7c3aed">
-      <input type="range" id="size" min="1" max="30" value="5">
-      <button onclick="setTool('pen')">✏️ قلم</button>
-      <button onclick="setTool('rect')">⬛ مربع</button>
-      <button onclick="setTool('circle')">⚪ دائرة</button>
-      <button onclick="setTool('arrow')">➡️ سهم</button>
-      <button onclick="setTool('eraser')">🧽 ممحاة</button>
-      <button onclick="clearCanvas()">🗑️ مسح</button>
-      <button onclick="downloadDraw()">⬇️ حفظ صورة</button>
-    </div>
-    <canvas id="canvas" width="1000" height="500"></canvas>
-  </section>
+<div class="arrows-bar">
+  <b>🏹 الأسهم:</b>
+  <button onclick="setTool('arrow-right',this)">➡️ يمين</button>
+  <button onclick="setTool('arrow-left',this)">⬅️ يسار</button>
+  <button onclick="setTool('arrow-up',this)">⬆️ فوق</button>
+  <button onclick="setTool('arrow-down',this)">⬇️ تحت</button>
+  <button onclick="setTool('arrow-double',this)">↔️ مزدوج</button>
+  <button onclick="setTool('arrow-curve',this)">↪️ منحني</button>
+  <button onclick="setTool('arrow-thick',this)">➔ سميك</button>
+  <button onclick="setTool('arrow-dashed',this)">- - ➡️ متقطع</button>
+  <button onclick="setTool('arrow-circle',this)">⭕ سهم دائري</button>
+</div>
 
-  <section id="tab-projects" class="card" style="display:none">
-    <h3>📁 مشاريعي المحفوظة</h3>
-    <div id="projectsList"></div>
-    <input id="projectName" placeholder="اسم المشروع">
-    <button onclick="saveProject()">+ حفظ مشروع جديد</button>
-  </section>
-</main>
-<footer>YAMENNASRA 🕸️ - smart mobile Application - 2026</footer>
+<div id="textBox" class="text-box" style="display:none">
+  <input id="textInput" placeholder="اكتب داخل الشكل هنا... ثم اضغط على اللوحة">
+  <select id="textSize"><option value="16">16</option><option value="20">20</option><option value="28" selected>28</option><option value="36">36</option><option value="48">48</option></select>
+  <button onclick="confirmText()">✅ إضافة النص</button>
+  <button onclick="closeText()">إلغاء</button>
+</div>
+
+<div class="pages-bar">
+  <b>📄 الصفحات:</b>
+  <div id="pagesList"></div>
+  <button onclick="addPage()">+ صفحة جديدة</button>
+</div>
+
+<div class="canvas-wrap">
+  <canvas id="canvas" width="2000" height="1200"></canvas>
+  <div class="canvas-hint" id="hint">ارسم هنا - اضغط واسحب - للكتابة اختر أداة الكتابة ثم اضغط على اللوحة</div>
+</div>
+
+<div class="bottom-bar">
+  <span id="currentUserLabel"></span>
+  <span>الأداة: <b id="currentTool">قلم</b> | الصفحة: <b id="currentPageLabel">1</b></span>
+  <button onclick="zoomIn()">🔍+ تكبير</button>
+  <button onclick="zoomOut()">🔍- تصغير</button>
+</div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
