@@ -1,32 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة التحكم - YAMENNASRA</title>
-<link rel="stylesheet" href="admin.css">
-</head>
-<body>
-<header>
-<h1>YAMENNASRA 🕸️ - لوحة التحكم</h1>
-<button onclick="logout()">تسجيل خروج</button>
-</header>
-<main class="admin-grid">
-<div class="stat"><h3>👥 الزوار</h3><p id="visitors">0</p></div>
-<div class="stat"><h3>📁 المشاريع</h3><p id="count">0</p></div>
-<div class="stat"><h3>🎨 الرسومات</h3><p>غير محدود</p></div>
-</main>
-<section class="admin-box">
-<h3>إضافة إعلان / خبر</h3>
-<input id="noticeTitle" placeholder="عنوان الخبر">
-<textarea id="noticeText" placeholder="نص الخبر"></textarea>
-<button onclick="addNotice()">نشر</button>
-<div id="notices"></div>
-</section>
-<section class="admin-box">
-<h3>كل المشاريع</h3>
-<div id="allProjects"></div>
-</section>
-<script src="admin.js"></script>
-</body>
-</html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الأدمن - YAMENNASRA</title><link rel="stylesheet" href="admin.css"></head>
+<body><header><div><h1>YAMENNASRA 🕸️ - لوحة الأدمن</h1><span>smart mobile Application</span></div><button onclick="adminLogout()">خروج</button></header>
+<main>
+<div class="stats">
+<div class="stat"><h3>👥 كل المسجلين</h3><p id="totalUsers">0</p></div>
+<div class="stat"><h3>👁️ زيارات اليوم</h3><p id="visits">0</p></div>
+<div class="stat"><h3>🎨 عدد الصفحات</h3><p id="totalPages">0</p></div>
+</div>
+<div class="box"><h3>🔍 بحث عن مستخدم</h3><input id="search" oninput="renderUsers()" placeholder="اكتب اسم المستخدم..."><button onclick="exportUsers()">⬇️ تصدير كل المستخدمين Excel / CSV</button><button onclick="clearUsers()">🗑️ مسح الكل</button></div>
+<div class="box"><h3>📋 كل الأشخاص الذين دخلوا وسجلوا</h3><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>كلمة السر</th><th>تاريخ التسجيل</th><th>آخر دخول</th><th>عدد الدخولات</th><th>حذف</th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
+<div class="box"><h3>📢 رسالة للمستخدمين</h3><input id="notice" placeholder="اكتب رسالة تظهر للكل..."><button onclick="saveNotice()">نشر</button><p id="noticeShow"></p></div>
+</main><script src="admin.js"></script></body></html>
