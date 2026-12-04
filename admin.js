@@ -1,42 +1,26 @@
-function login(){
-  let u=document.getElementById('user').value,
-      p=document.getElementById('pass').value;
-  if(u==='yamen' && p==='1234'){
-    localStorage.setItem('yamen_admin','1');
-    location.href='admin.html';
-  } else {
-    document.getElementById('msg').innerText='❌ خطأ في الدخول';
-  }
+// بيانات الأدمن الخاصة - لا تغيرها الا انت
+const ADMIN_USER='yamen';
+const ADMIN_PASS='yamenms1';
+function adminLogin(){
+ let u=document.getElementById('adminUser').value.trim(), p=document.getElementById('adminPass').value;
+ if(u===ADMIN_USER && p===ADMIN_PASS){localStorage.setItem('yamen_admin','1'); location.href='admin.html';}
+ else document.getElementById('msg').innerText='❌ اسم الأدمن أو كلمة السر غلط';
 }
-function logout(){
-  localStorage.removeItem('yamen_admin');
-  location.href='admin-login.html';
+function adminLogout(){localStorage.removeItem('yamen_admin'); location.href='admin-login.html';}
+if(location.pathname.includes('admin.html') && localStorage.getItem('yamen_admin')!=='1'){location.href='admin-login.html';}
+function getUsers(){return JSON.parse(localStorage.getItem('yamen_users')||'[]')}
+function renderUsers(){
+ let q=(document.getElementById('search')?.value||'').toLowerCase();
+ let users=getUsers().filter(u=>u.name.toLowerCase().includes(q));
+ document.getElementById('totalUsers').innerText=getUsers().length;
+ document.getElementById('visits').innerText=localStorage.getItem('yamen_visits')||getUsers().length;
+ let total=0; getUsers().forEach(u=>{let p=JSON.parse(localStorage.getItem('yamen_pages_'+u.name)||'[]'); total+=p.filter(x=>x).length;});
+ document.getElementById('totalPages').innerText=total;
+ let tb=document.getElementById('usersTable');
+ if(tb) tb.innerHTML=users.map((u,i)=>`<tr><td>${i+1}</td><td>${u.name}</td><td>${u.pass}</td><td>${u.date||'-'}</td><td>${u.lastLogin||u.date||'-'}</td><td>${u.visits||1}</td><td><button onclick="delUser('${u.name}')">حذف</button></td></tr>`).join('')||'<tr><td colspan=7>لا يوجد مستخدمين بعد</td></tr>';
 }
-if(location.pathname.includes('admin.html') && localStorage.getItem('yamen_admin')!=='1'){
-  location.href='admin-login.html';
-}
-function loadAdmin(){
-  let list=JSON.parse(localStorage.getItem('yamen_projects')||'[]');
-  let c=document.getElementById('count');
-  if(c) c.innerText=list.length;
-  let v=parseInt(localStorage.getItem('yamen_visits')||'0')+1;
-  localStorage.setItem('yamen_visits',v);
-  let vv=document.getElementById('visitors');
-  if(vv) vv.innerText=v;
-  let box=document.getElementById('allProjects');
-  if(box) box.innerHTML=list.map(p=>`<div>${p.name} - ${p.date}</div>`).join('')||'لا يوجد مشاريع';
-  let n=JSON.parse(localStorage.getItem('yamen_notices')||'[]');
-  let nb=document.getElementById('notices');
-  if(nb) nb.innerHTML=n.map(x=>`<div style="background:#2a2a44;padding:10px;border-radius:10px;margin:6px 0"><b>${x.title}</b><p>${x.text}</p></div>`).join('');
-}
-function addNotice(){
-  let t=document.getElementById('noticeTitle').value,
-      tx=document.getElementById('noticeText').value;
-  if(!t||!tx) return alert('عبي كل الحقول');
-  let n=JSON.parse(localStorage.getItem('yamen_notices')||'[]');
-  n.push({title:t,text:tx});
-  localStorage.setItem('yamen_notices',JSON.stringify(n));
-  alert('تم النشر ✅');
-  loadAdmin();
-}
-document.addEventListener('DOMContentLoaded',loadAdmin);
+function delUser(name){if(!confirm('حذف '+name+' ؟')) return; let users=getUsers().filter(u=>u.name!==name); localStorage.setItem('yamen_users',JSON.stringify(users)); localStorage.removeItem('yamen_pages_'+name); renderUsers();}
+function clearUsers(){if(!confirm('مسح كل المستخدمين؟')) return; localStorage.removeItem('yamen_users'); renderUsers();}
+function exportUsers(){let users=getUsers(); let csv='Name,Password,Date,Visits\n'+users.map(u=>`${u.name},${u.pass},${u.date||''},${u.visits||1}`).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='yamen-users.csv'; a.click();}
+function saveNotice(){let t=document.getElementById('notice').value; localStorage.setItem('yamen_notice',t); alert('تم النشر ✅');}
+document.addEventListener('DOMContentLoaded',()=>{renderUsers(); let n=localStorage.getItem('yamen_notice'); if(n && document.getElementById('noticeShow')) document.getElementById('noticeShow').innerText='الرسالة الحالية: '+n;});
