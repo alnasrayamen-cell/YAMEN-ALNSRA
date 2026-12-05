@@ -1,1 +1,13 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>دخول الأدمن</title><link rel="stylesheet" href="admin.css"></head><body class="login"><div class="card"><h2>⚙️ دخول الأدمن</h2><p>كلمة السر الافتراضية: <b>1234</b></p><input id="pass" type="password" placeholder="كلمة السر"><button onclick="login()">دخول</button><p id="err"></p><a href="index.html">← رجوع للمتجر</a></div><script>function login(){if(document.getElementById('pass').value==='1234'){localStorage.setItem('yamen_admin','1');location.href='admin.html'}else{document.getElementById('err').textContent='❌ كلمة السر غلط'}} </script></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دخول الأدمن | YAMEN STORE</title><link rel="stylesheet" href="admin.css"></head><body>
+<div class="login-wrap"><div class="login-box">
+<h1>YAMEN <span>STORE</span></h1><p style="color:#777">لوحة تحكم الأدمن 🔐</p>
+<div style="background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:12px;font-size:13px;text-align:right">للتجربة الآن:<br><b>اسم المستخدم:</b> admin<br><b>كلمة المرور:</b> 123456<br><small>غيّرها من admin.js قبل الإطلاق - واربط Supabase Auth للإنتاج</small></div>
+<form onsubmit="loginAdmin(event)" style="text-align:right">
+<label>اسم المستخدم</label><input id="u" required placeholder="admin">
+<label>كلمة المرور</label><input id="p" type="password" required placeholder="••••••">
+<br><button class="btn" style="width:100%">دخول لوحة التحكم →</button>
+</form><p id="msg" style="color:#dc2626"></p><a href="index.html">← العودة للمتجر</a>
+</div></div>
+<script>
+function loginAdmin(e){e.preventDefault(); const u=document.getElementById('u').value.trim(), p=document.getElementById('p').value; if(u==='admin'&&p==='123456'){localStorage.setItem('yamen_admin','المالك'); localStorage.setItem('yamen_admin_login','1'); location.href='admin.html';} else document.getElementById('msg').textContent='بيانات الدخول غير صحيحة';}
+</script></body></html>

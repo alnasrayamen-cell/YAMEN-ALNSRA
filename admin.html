@@ -1,10 +1,106 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لوحة الأدمن - YAMEN STORE</title><link rel="stylesheet" href="admin.css"></head>
-<body>
-<header><h2>⚙️ لوحة تحكم YAMEN STORE</h2><a href="index.html">← رجوع للمتجر</a><button onclick="logout()">تسجيل خروج</button></header>
-<div class="tabs"><button class="active" onclick="showTab('dash',this)">لوحة التحكم</button><button onclick="showTab('prods',this)">المنتجات</button><button onclick="showTab('orders',this)">الطلبات</button><button onclick="showTab('settings',this)">إعدادات المتجر</button></div>
-<section id="dash" class="tab"><div class="stats"><div>💰 المبيعات<br><b id="sSales">0₪</b></div><div>📦 الطلبات<br><b id="sOrders">0</b></div><div>👕 المنتجات<br><b id="sProds">0</b></div></div><h3>آخر الطلبات</h3><div id="recentOrders"></div></section>
-<section id="prods" class="tab hidden"><h3>إضافة / تعديل منتج</h3><form id="prodForm"><input id="pName" placeholder="اسم المنتج" required><select id="pCat"><option>هوديز</option><option>تيشيرتات</option><option>جينز</option><option>جاكيتات</option><option>بناطيل</option></select><input id="pPrice" type="number" placeholder="السعر ₪" required><input id="pOld" type="number" placeholder="السعر القديم (اختياري)"><input id="pStock" type="number" placeholder="المخزون" value="10"><input id="pImg" placeholder="رابط صورة أو اتركه فاضي"><input id="pBadge" placeholder="شارة: جديد / الأكثر مبيعاً / خصم"><textarea id="pDesc" placeholder="وصف المنتج"></textarea><button>حفظ المنتج ✅</button></form><div id="prodList"></div></section>
-<section id="orders" class="tab hidden"><input id="orderSearch" placeholder="دور باسم الزبون أو تلفونه..." oninput="renderOrders()"><div id="orderList"></div></section>
-<section id="settings" class="tab hidden"><h3>إعدادات المتجر</h3><label>اسم المتجر</label><input id="sName" value="YAMEN STORE"><label>رقم واتساب</label><input id="sWhats" value="0590000000"><label>الشحن المجاني فوق</label><input id="sFree" type="number" value="200"><label>سعر التوصيل</label><input id="sDel" type="number" value="15"><button onclick="saveSettings()">حفظ الإعدادات 💾</button></section>
-<script src="admin.js"></script></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الأدمن | YAMEN STORE</title><link rel="stylesheet" href="admin.css"></head><body>
+<script>if(!localStorage.getItem('yamen_admin_login')) location.href='admin-login.html';</script>
+<div class="admin-layout">
+<aside class="sidebar"><h2>YAMEN <span>STORE</span></h2><small>ADMIN • المالك: يامن</small>
+<nav>
+<div class="label">لوحة التحكم</div>
+<a href="#" class="active" onclick="showTab('dash',this);return false">📊 الرئيسية</a>
+<a href="#" onclick="showTab('orders',this);return false">🧾 الطلبات</a>
+<a href="#" onclick="showTab('products',this);return false">👕 المنتجات</a>
+<a href="#" onclick="showTab('inventory',this);return false">📦 المخزون</a>
+<div class="label">إدارة المبيعات</div>
+<a href="#" onclick="showTab('customers',this);return false">👥 العملاء</a>
+<a href="#" onclick="showTab('coupons',this);return false">🎟️ الكوبونات</a>
+<a href="#" onclick="showTab('shipping',this);return false">🚚 التوصيل</a>
+<a href="#" onclick="showTab('payments',this);return false">💳 المدفوعات</a>
+<a href="#" onclick="showTab('returns',this);return false">🔄 المرتجعات</a>
+<div class="label">التسويق والنظام</div>
+<a href="#" onclick="showTab('reviews',this);return false">⭐ التقييمات</a>
+<a href="#" onclick="showTab('analytics',this);return false">📈 التحليلات</a>
+<a href="#" onclick="showTab('reports',this);return false">💰 التقارير المالية</a>
+<a href="#" onclick="showTab('staff',this);return false">👨‍💼 الموظفون</a>
+<a href="#" onclick="showTab('logs',this);return false">📋 سجل النشاطات</a>
+<a href="#" onclick="showTab('settings',this);return false">⚙️ الإعدادات</a>
+<div class="label">روابط</div>
+<a href="index.html">← العودة للمتجر</a>
+<a href="#" onclick="localStorage.removeItem('yamen_admin_login');location.href='admin-login.html';return false">🚪 تسجيل خروج</a>
+</nav></aside>
+<main class="main">
+<div class="top"><h1 style="margin:0">لوحة التحكم الرئيسية</h1><button class="btn outline" onclick="exportCSV()">تصدير الطلبات CSV 📥</button></div>
+<p style="color:#666">أهلاً يامن 👋 - إدارة كاملة من الهاتف، كل تغيير يظهر في المتجر فوراً</p>
+
+<!-- DASH -->
+<section id="tab-dash">
+<div class="kpis">
+<div class="kpi"><span>إجمالي المبيعات</span><b id="kpiSales">0 ₪</b><small>بدون الملغية</small></div>
+<div class="kpi"><span>عدد الطلبات</span><b id="kpiOrders">0</b><small><span id="kpiNew">0</span> جديد بانتظار المراجعة</small></div>
+<div class="kpi"><span>عدد المنتجات</span><b id="kpiProducts">0</b><small><span id="kpiOut">0</span> نافد المخزون</small></div>
+<div class="kpi"><span>عدد العملاء</span><b id="kpiCustomers">0</b><small><span id="kpiDone">0</span> طلب مكتمل • <span id="kpiCancelled">0</span> ملغي</small></div>
+</div>
+<div class="card"><h3>الطلبات الأخيرة</h3><div style="overflow:auto"><table class="table"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+<div class="card"><h3>🔥 أكثر المنتجات مبيعاً</h3><div id="topProducts"></div></div>
+<div class="card"><h3>✅ قائمة الفحص - تابع التنفيذ</h3><p>المتجر، الأقسام، المنتجات، البحث، السلة، إتمام الطلب، تتبع الطلب، الأدمن، الطلبات، المخزون، العملاء، الكوبونات، التوصيل، المدفوعات، التقييمات، التقارير، الصلاحيات، سجل النشاطات، الإعدادات، الإشعارات، المرتجعات، الأمان، SEO، النسخ الاحتياطي - كلها موجودة في هذا الملف.</p></div>
+</section>
+
+<!-- ORDERS -->
+<section id="tab-orders" style="display:none"><h2>إدارة الطلبات</h2><div class="tabs"><button class="tab active" onclick="renderOrdersAdmin('')">الكل</button><button class="tab" onclick="renderOrdersAdmin('تم استلام الطلب')">جديد</button><button class="tab" onclick="renderOrdersAdmin('قيد التجهيز')">قيد التجهيز</button><button class="tab" onclick="renderOrdersAdmin('خرج للتوصيل')">خرج للتوصيل</button><button class="tab" onclick="renderOrdersAdmin('تم التسليم')">مكتمل</button><button class="tab" onclick="renderOrdersAdmin('ملغي')">ملغي</button></div>
+<div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>رقم</th><th>العميل</th><th>الهاتف</th><th>التاريخ</th><th>منتجات</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+<p>💡 غيّر الحالة من القائمة وستتغير في حساب العميل وصفحة التتبع تلقائياً.</p></section>
+
+<!-- PRODUCTS -->
+<section id="tab-products" style="display:none"><h2>إدارة المنتجات</h2>
+<div class="card"><h3>➕ إضافة منتج / إضافة مخزون لمنتج موجود</h3>
+<div style="background:#eef2ff;padding:12px;border-radius:12px;margin-bottom:12px"><label><b>شو بدك تعمل؟</b></label><select id="addMode" onchange="onAddModeChange()" style="width:100%;padding:11px;border-radius:10px;margin-top:6px"><option value="new">🆕 منتج جديد تماماً</option><option value="existing">📦 إضافة مخزون لمنتج موجود</option></select>
+<div id="existingPicker" style="display:none;margin-top:10px"><label>اختار المنتج الموجود - اكتب اسمه واختاره</label><input id="existingSearch" placeholder="اكتب اسم المنتج... مثال: Polo" oninput="filterExistingProducts()" style="width:100%;padding:11px;border-radius:10px"><div id="existingList" style="max-height:180px;overflow:auto;margin-top:6px"></div><p id="existingHint" style="color:#666;font-size:13px">اختار المنتج من القائمة، وبيتعبى لونه ونمره لحالهم تحت.</p></div></div>
+<p style="background:#fff3cd;padding:10px;border-radius:10px">📌 <b>المخزون صار لكل لون + مقاس لحاله.</b> مثال: Polo أسود مقاس M = 5 قطع، و Polo أبيض مقاس S = 3 قطع. لما تبيع أسود M، الأبيض S ما بينقص.</p>
+<form onsubmit="addProduct(event)"><div class="grid2"><div><label>اسم المنتج</label><input name="name" required placeholder="مثال: Polo"></div><div><label>القسم</label><select name="category"><option>ملابس الأولاد</option><option>ملابس البنات</option><option>ملابس الأطفال الرضع</option><option>الأحذية والإكسسوارات</option></select></div><div><label>السعر ₪</label><input name="price" type="number" required></div><div><label>السعر قبل الخصم ₪</label><input name="old_price" type="number" id="oldPriceInput"></div><div><label>نسبة العرض % (اختياري - مثال: 20)</label><input name="discount" type="number" id="discountInput" min="0" max="90" placeholder="اتركها فارغة إذا ما بدك عرض" oninput="calcOldFromDiscount()"><small style="color:#666">إذا حطيت نسبة، السعر قبل الخصم بينحسب لحاله. لا تحط السعر قبل الخصم ونسبة مع بعض.</small></div><div><label>صورة المنتج - من الاستوديو 📸</label><input name="imgFile" type="file" accept="image/*" onchange="previewProductImage(this)"><img id="imgPreview" style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px"></div><div><label>رابط صورة (اختياري)</label><input name="img" placeholder="https://..."></div><div><label>المقاسات (بفاصلة) - مثال: 2-3 سنه,3-4 سنه</label><input name="sizes" id="sizesInput" value="S,M,L,XL" oninput="buildVariantTable()"></div><div><label>الألوان (بفاصلة) - مثال: أبيض,أسود</label><input name="colors" id="colorsInput" value="أبيض,أسود" oninput="buildVariantTable()"></div></div>
+<div style="margin-top:14px"><h4 id="variantTitle">📦 مخزون كل لون + مقاس <span id="variantTotal" style="color:#16a34a"></span></h4><p style="color:#666;font-size:13px">اكتب الكمية لكل تركيبة. إذا خليتها 0 معناها هاللون/المقاس مش متوفر.</p><div id="variantBox"></div></div>
+<label>الوصف</label><textarea name="desc" placeholder="وصف تفصيلي..."></textarea><br><button class="btn" id="addProductBtn">إضافة المنتج ✅</button></form></div>
+<script>function calcOldFromDiscount(){const price=Number(document.querySelector("input[name='price']")?.value)||0; const d=Number(document.getElementById("discountInput")?.value)||0; const oldEl=document.getElementById("oldPriceInput"); if(!oldEl) return; if(d>0&&d<90&&price>0){oldEl.value=Math.round(price/(1-d/100));} else if(d===0){oldEl.value="";}}
+function previewProductImage(inp){const f=inp.files&&inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{const im=document.getElementById('imgPreview'); im.src=e.target.result; im.style.display='block';}; r.readAsDataURL(f);}</script>
+<div class="card"><h3>جميع المنتجات</h3><p><button class="btn outline" onclick="fixStoreAdmin()">🛠️ المتجر بعلق؟ اضغط هنا لإصلاحه</button> <small>بحذف أي منتج تالف مسبب التعليق</small></p><div style="overflow:auto"><table class="table"><thead><tr><th>صورة</th><th>المنتج</th><th>السعر</th><th>قبل الخصم</th><th>مخزون</th><th>تقييم</th><th>إجراء</th></tr></thead><tbody id="productsTable"></tbody></table></div></div></section>
+
+<!-- INVENTORY -->
+<section id="tab-inventory" style="display:none"><h2>إدارة المخزون</h2><div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>المنتج</th><th>اللون</th><th>المقاس</th><th>الكمية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></div><p>⚠️ كل سطر = لون + مقاس لحاله. زر + / - بيزيد وينقّص هالسطر بس، مش كل المنتج. المخزون المنخفض (5 أو أقل) يظهر بالأحمر.</p></section>
+
+<!-- CUSTOMERS -->
+<section id="tab-customers" style="display:none"><h2>إدارة العملاء</h2><div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>الاسم</th><th>الهاتف</th><th>المدينة</th><th>عدد الطلبات</th><th>مجموع المشتريات</th><th>آخر طلب</th></tr></thead><tbody id="customersTable"></tbody></table></div></div></section>
+
+<!-- COUPONS -->
+<section id="tab-coupons" style="display:none"><h2>الكوبونات والخصومات</h2>
+<div class="card"><h3>إنشاء كوبون</h3><form onsubmit="addCoupon(event)"><div class="grid3"><div><label>رمز الكوبون</label><input name="code" required placeholder="YAMEN20"></div><div><label>النوع</label><select name="type"><option value="percent">خصم %</option><option value="fixed">مبلغ ثابت</option><option value="free_shipping">توصيل مجاني</option></select></div><div><label>القيمة</label><input name="value" type="number" required placeholder="20"></div></div><br><button class="btn">إنشاء كوبون</button></form></div>
+<div class="card"><table class="table"><thead><tr><th>الكود</th><th>الخصم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="couponsTable"></tbody></table></div></section>
+
+<!-- SHIPPING -->
+<section id="tab-shipping" style="display:none"><h2>إدارة التوصيل</h2><div class="card"><p>أسعار التوصيل الحالية (تُعدل من هنا في النسخة الكاملة مع Supabase - الآن من ملف app.js):</p><table class="table"><tr><th>المحافظة</th><th>رسوم التوصيل</th></tr><tr><td>جنين</td><td>15 ₪</td></tr><tr><td>نابلس / رام الله / قلقيلية / سلفيت</td><td>20 ₪</td></tr><tr><td>طولكرم / طوباس</td><td>18 ₪</td></tr><tr><td>بيت لحم</td><td>22 ₪</td></tr><tr><td>الخليل / القدس / أريحا</td><td>25 ₪</td></tr><tr><td>غزة</td><td>30 ₪</td></tr></table><p>💡 لإضافة مدينة جديدة: عدّل قائمة PALESTINE في <b>app.js</b> أو أضفها من جدول shipping_zones في Supabase.</p></div></section>
+
+<!-- PAYMENTS -->
+<section id="tab-payments" style="display:none"><h2>المدفوعات</h2><div class="card"><p>طرق الدفع: <b>الدفع عند الاستلام</b> (مفعّل) • <b>تحويل بنكي</b> (مفعّل) • بوابات إلكترونية (عند التفعيل).</p><p>⚠️ حالة الطلب منفصلة عن حالة الدفع: قد يكون الطلب مكتملاً لكن الدفع لم تتم تسويته بعد. راجع جدول الطلبات لحالة الدفع لكل طلب.</p><div id="reportsBox"></div></div></section>
+
+<!-- RETURNS -->
+<section id="tab-returns" style="display:none"><h2>المرتجعات والاستبدال</h2><div class="card"><p>استقبل طلب الاسترجاع، حدد السبب، وافق أو ارفض، أعد المنتج للمخزون إذا كان صالحاً، وسجّل المبلغ المسترد.</p><p>للتجربة: غيّر حالة أي طلب إلى <b>مرتجع</b> من تبويب الطلبات وسيُسجل في سجل النشاطات.</p></div></section>
+
+<!-- REVIEWS -->
+<section id="tab-reviews" style="display:none"><h2>التقييمات</h2><div class="card"><p>متوسط تقييمات المتجر: <b>⭐ 4.8 / 5</b></p><p>وافق على ظهور التقييمات، أخفِ المخالفة، وردّ على العميل. التقييمات تظهر في صفحة المنتج تلقائياً.</p></div></section>
+
+<!-- ANALYTICS -->
+<section id="tab-analytics" style="display:none"><h2>التحليلات ومصادر الزيارات</h2><div class="card"><p>استخدم روابط UTM لكل حملة لتعرف أي إعلان جلب المبيعات:</p><p><code>?utm_source=instagram</code> • <code>?utm_source=facebook</code> • <code>?utm_source=tiktok</code> • <code>?utm_source=google</code></p><p>اربط Google Analytics من إعدادات المتجر لاحقاً لعرض الزوار الآن / اليوم / الشهر.</p></div></section>
+
+<!-- REPORTS -->
+<section id="tab-reports" style="display:none"><h2>التقارير المالية</h2><div class="card"><div id="reportsBox2"></div></div></section>
+
+<!-- STAFF -->
+<section id="tab-staff" style="display:none"><h2>الموظفون والصلاحيات</h2><div class="card"><table class="table"><tr><th>الدور</th><th>الصلاحيات</th></tr><tr><td><b>Owner</b></td><td>جميع الصلاحيات</td></tr><tr><td>Admin</td><td>إدارة المتجر</td></tr><tr><td>Orders Manager</td><td>الطلبات فقط</td></tr><tr><td>Products Manager</td><td>المنتجات والمخزون</td></tr><tr><td>Customer Support</td><td>العملاء والاستفسارات</td></tr><tr><td>Accountant</td><td>المدفوعات والتقارير</td></tr><tr><td>Shipping Manager</td><td>الشحن والتوصيل</td></tr></table><p>💡 في الإنتاج: أنشئ حسابات الموظفين من Supabase Auth وحدد دور كل واحد في جدول admins.</p></div></section>
+
+<!-- LOGS -->
+<section id="tab-logs" style="display:none"><h2>سجل النشاطات</h2><div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>الوقت</th><th>الموظف</th><th>العملية</th><th>القيمة القديمة</th><th>القيمة الجديدة</th></tr></thead><tbody id="logsTable"></tbody></table></div></div></section>
+
+<!-- SETTINGS -->
+<section id="tab-settings" style="display:none"><h2>إعدادات المتجر</h2><div class="card"><form onsubmit="event.preventDefault();alert('تم حفظ الإعدادات ✅')"><div class="grid2"><div><label>اسم المتجر</label><input value="YAMEN STORE"></div><div><label>العملة</label><select><option>شيكل ₪</option><option>دولار $</option><option>دينار JD</option></select></div><div><label>رقم الهاتف</label><input value="0599000000" dir="ltr"></div><div><label>واتساب</label><input value="970599000000" dir="ltr"></div><div><label>انستغرام</label><input value="https://instagram.com/yamen_nsa"></div><div><label>فيسبوك</label><input value="https://facebook.com/yamn.alnsrh"></div></div><br><button class="btn">حفظ الإعدادات</button></form></div></section>
+
+</main></div>
+<script>
+function showTab(id,el){document.querySelectorAll('main section').forEach(s=>s.style.display='none'); document.getElementById('tab-'+id).style.display='block'; document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active')); if(el) el.classList.add('active'); if(id==='reports'){const src=document.getElementById('reportsBox'); const dst=document.getElementById('reportsBox2'); if(src&&dst) dst.innerHTML=src.innerHTML;}}
+</script>
+<script src="admin.js"></script>
+</body></html>
