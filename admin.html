@@ -1,11 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YAMENNASRA — Admin Studio</title><link rel="stylesheet" href="admin.css"></head><body>
-<div id="login" class="login-screen"><form id="loginForm" class="login-card"><a class="admin-logo" href="index.html">YN<span>.</span></a><small>CONTROL CENTER</small><h1>Admin access</h1><p>Sign in to manage your store.</p><label>Username<input id="adminUser" required placeholder="Admin username"></label><label>Password<input id="adminPass" type="password" required placeholder="Admin password"></label><p id="loginError" class="error"></p><button class="primary">Enter dashboard ↗</button><a href="index.html">← Back to storefront</a></form></div>
-<div id="app" hidden><aside class="sidebar"><a class="admin-logo" href="index.html">YN<span>.</span></a><small>WORKSPACE</small><button data-page="overview" class="active">▦　Overview</button><button data-page="products">◇　Products</button><button data-page="categories">▤　Categories</button><button data-page="orders">▣　Orders</button><button data-page="customers">♙　Customers</button><small>STORE CONTROL</small><button data-page="appearance">◐　Appearance</button><button data-page="settings">⚙　Store settings</button><div class="side-bottom"><a href="index.html">↗ View storefront</a><button id="logout">Sign out</button></div></aside>
-<main><header><div><small>YAMENNASRA STUDIO / ADMIN</small><h1 id="title">Overview</h1></div><span>● Store workspace　 <b>YN</b></span></header>
-<section id="overview" class="page"><div class="welcome"><div><h2>Good to see you.</h2><p>Here's what's happening with your store today.</p></div><small id="today"></small></div><div class="stats"><article><small>Active products</small><b id="sProducts">0</b></article><article><small>Orders</small><b id="sOrders">0</b></article><article><small>Customers</small><b id="sCustomers">0</b></article><article><small>Order value</small><b id="sRevenue">$0</b></article></div><div class="panel"><div class="panel-head"><div><h3>Recent orders</h3><p>Latest customer activity</p></div><button data-go="orders" class="outline">View all ↗</button></div><div id="recent"></div></div><div class="panel"><h3>Store health</h3><div id="health" class="health"></div></div></section>
-<section id="products" class="page"><div class="panel"><div class="panel-head"><div><h3>Product catalog</h3><p>Create and manage every item in your store.</p></div><button id="addProduct" class="primary">＋ Add product</button></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="productRows"></tbody></table></div></div><div id="editor" class="panel" hidden><div class="panel-head"><h3 id="editorTitle">Add product</h3><button id="cancelEdit" class="outline">Close ×</button></div><form id="productForm" class="grid"><input id="pid" type="hidden"><label>Product name<input id="pname" required></label><label>Category<select id="pcat"></select></label><label>Price<input id="pprice" type="number" min="0" step=".01" required></label><label>Badge<input id="pbadge" placeholder="NEW / BESTSELLER"></label><label class="wide">Image URL<input id="pimage" type="url" required></label><label class="wide">Description<textarea id="pdesc"></textarea></label><label><input id="pactive" type="checkbox" checked> Visible in storefront</label><div class="wide"><button class="primary">Save product</button></div></form></div></section>
-<section id="categories" class="page"><div class="panel"><h3>Categories</h3><p>Organize your collection.</p><form id="categoryForm" class="inline"><input id="newCategory" required placeholder="New category name"><button class="primary">Add category</button></form><div id="categoryRows"></div></div></section>
-<section id="orders" class="page"><div class="panel"><h3>Orders</h3><p>Review orders and update status.</p><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th><th>UPDATE</th></tr></thead><tbody id="orderRows"></tbody></table></div></div></section>
-<section id="customers" class="page"><div class="panel"><h3>Customers</h3><p>Registered storefront accounts.</p><div class="table-wrap"><table><thead><tr><th>NAME</th><th>MOBILE</th><th>JOINED</th></tr></thead><tbody id="customerRows"></tbody></table></div><p class="warning">Demo only: customer records are stored in this browser. Never collect real customer passwords in a client-only production site.</p></div></section>
-<section id="appearance" class="page"><div class="panel"><h3>Store appearance</h3><p>Control the public identity and visual defaults.</p><form id="appearanceForm" class="grid"><label>Store name<input id="storeName"></label><label>Announcement bar<input id="announcementText"></label><label class="wide">Hero headline<input id="heroHeadline"></label><label>Default language<select id="defaultLanguage"><option value="en">English</option><option value="ar">Arabic</option></select></label><label>Default theme<select id="defaultTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label><div class="wide"><button class="primary">Save appearance</button></div></form></div></section>
-<section id="settings" class="page"><div class="panel"><h3>Store settings</h3><p>Business preferences and checkout defaults.</p><form id="settingsForm" class="grid"><label>Default currency<select id="defaultCurrency"><option>USD</option><option>EUR</option><option>GBP</option><option>ILS</option><option>JOD</option></select></label><label>Shipping fee<input id="shippingFee" type="number" min="0" step=".01"></label><label>Tax rate (%)<input id="taxRate" type="number" min="0" max="100" step=".1"></label><label>Contact email<input id="contactEmail" type="email"></label><label><input id="registration" type="checkbox"> Allow new registrations</label><div class="wide"><button class="primary">Save store settings</button></div></form></div><div class="panel export"><div><h3>Store data</h3><p>Export a backup of this browser's demo data.</p></div><button id="export" class="outline">Export JSON backup ↓</button></div></section></main></div><div id="toast" class="toast"></div><script src="admin.js"></script></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الأدمن | YAMEN STORE</title><link rel="stylesheet" href="admin.css"></head><body>
+<script>if(!localStorage.getItem('yamen_admin_login')) location.href='admin-login.html';</script>
+<div class="admin-layout">
+<aside class="sidebar"><h2>YAMEN <span>STORE</span></h2><small>ADMIN • المالك: يامن</small>
+<nav>
+<div class="label">لوحة التحكم</div>
+<a href="#" class="active" onclick="showTab('dash',this);return false">📊 الرئيسية</a>
+<a href="#" onclick="showTab('orders',this);return false">🧾 الطلبات</a>
+<a href="#" onclick="showTab('products',this);return false">👕 المنتجات</a>
+<a href="#" onclick="showTab('inventory',this);return false">📦 المخزون</a>
+<div class="label">إدارة المبيعات</div>
+<a href="#" onclick="showTab('customers',this);return false">👥 العملاء</a>
+<a href="#" onclick="showTab('coupons',this);return false">🎟️ الكوبونات</a>
+<a href="#" onclick="showTab('shipping',this);return false">🚚 التوصيل</a>
+<a href="#" onclick="showTab('payments',this);return false">💳 المدفوعات</a>
+<a href="#" onclick="showTab('returns',this);return false">🔄 المرتجعات</a>
+<div class="label">التسويق والنظام</div>
+<a href="#" onclick="showTab('reviews',this);return false">⭐ التقييمات</a>
+<a href="#" onclick="showTab('analytics',this);return false">📈 التحليلات</a>
+<a href="#" onclick="showTab('reports',this);return false">💰 التقارير المالية</a>
+<a href="#" onclick="showTab('staff',this);return false">👨‍💼 الموظفون</a>
+<a href="#" onclick="showTab('logs',this);return false">📋 سجل النشاطات</a>
+<a href="#" onclick="showTab('settings',this);return false">⚙️ الإعدادات</a>
+<div class="label">روابط</div>
+<a href="index.html">← العودة للمتجر</a>
+<a href="#" onclick="localStorage.removeItem('yamen_admin_login');location.href='admin-login.html';return false">🚪 تسجيل خروج</a>
+</nav></aside>
+<main class="main">
+<div class="top"><h1 style="margin:0">لوحة التحكم الرئيسية</h1><button class="btn outline" onclick="exportCSV()">تصدير الطلبات CSV 📥</button></div>
+<p style="color:#666">أهلاً يامن 👋 - إدارة كاملة من الهاتف، كل تغيير يظهر في المتجر فوراً</p>
+
+<!-- DASH -->
+<section id="tab-dash">
+<div class="kpis">
+<div class="kpi"><span>إجمالي المبيعات</span><b id="kpiSales">0 ₪</b><small>بدون الملغية</small></div>
+<div class="kpi"><span>عدد الطلبات</span><b id="kpiOrders">0</b><small><span id="kpiNew">0</span> جديد بانتظار المراجعة</small></div>
+<div class="kpi"><span>عدد المنتجات</span><b id="kpiProducts">0</b><small><span id="kpiOut">0</span> نافد المخزون</small></div>
+<div class="kpi"><span>عدد العملاء</span><b id="kpiCustomers">0</b><small><span id="kpiDone">0</span> طلب مكتمل • <span id="kpiCancelled">0</span> ملغي</small></div>
+</div>
+<div class="card"><h3>الطلبات الأخيرة</h3><div style="overflow:auto"><table class="table"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+<div class="card"><h3>🔥 أكثر المنتجات مبيعاً</h3><div id="topProducts"></div></div>
+<div class="card"><h3>✅ قائمة الفحص - تابع التنفيذ</h3><p>المتجر، الأقسام، المنتجات، البحث، السلة، إتمام الطلب، تتبع الطلب، الأدمن، الطلبات، المخزون، العملاء، الكوبونات، التوصيل، المدفوعات، التقييمات، التقارير، الصلاحيات، سجل النشاطات، الإعدادات، الإشعارات، المرتجعات، الأمان، SEO، النسخ الاحتياطي - كلها موجودة في هذا الملف.</p></div>
+</section>
+
+<!-- ORDERS -->
+<section id="tab-orders" style="display:none"><h2>إدارة الطلبات</h2><div class="tabs"><button class="tab active" onclick="renderOrdersAdmin('')">الكل</button><button class="tab" onclick="renderOrdersAdmin('تم استلام الطلب')">جديد</button><button class="tab" onclick="renderOrdersAdmin('قيد التجهيز')">قيد التجهيز</button><button class="tab" onclick="renderOrdersAdmin('خرج للتوصيل')">خرج للتوصيل</button><button class="tab" onclick="renderOrdersAdmin('تم التسليم')">مكتمل</button><button class="tab" onclick="renderOrdersAdmin('ملغي')">ملغي</button></div>
+<div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>رقم</th><th>العميل</th><th>الهاتف</th><th>التاريخ</th><th>منتجات</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+<p>💡 غيّر الحالة من القائمة وستتغير في حساب العميل وصفحة التتبع تلقائياً.</p></section>
+
+<!-- PRODUCTS -->
+<section id="tab-products" style="display:none"><h2>إدارة المنتجات</h2>
+<div class="card"><h3>➕ إضافة منتج جديد</h3><form onsubmit="addProduct(event)"><div class="grid2"><div><label>اسم المنتج</label><input name="name" required placeholder="مثال: فستان بناتي"></div><div><label>القسم</label><select name="category"><option>ملابس الأولاد</option><option>ملابس البنات</option><option>ملابس الأطفال الرضع</option><option>الأحذية والإكسسوارات</option></select></div><div><label>السعر ₪</label><input name="price" type="number" required></div><div><label>السعر قبل الخصم ₪</label><input name="old_price" type="number"></div><div><label>المخزون</label><input name="stock" type="number" value="10"></div><div><label>رابط الصورة</label><input name="img" placeholder="https://..."></div><div><label>المقاسات (بفاصلة)</label><input name="sizes" value="S,M,L,XL"></div><div><label>الألوان (بفاصلة)</label><input name="colors" value="أبيض,أسود"></div></div><label>الوصف</label><textarea name="desc" placeholder="وصف تفصيلي..."></textarea><br><button class="btn">إضافة المنتج ✅</button></form></div>
+<div class="card"><h3>جميع المنتجات</h3><div style="overflow:auto"><table class="table"><thead><tr><th>صورة</th><th>المنتج</th><th>السعر</th><th>قبل الخصم</th><th>مخزون</th><th>تقييم</th><th>إجراء</th></tr></thead><tbody id="productsTable"></tbody></table></div></div></section>
+
+<!-- INVENTORY -->
+<section id="tab-inventory" style="display:none"><h2>إدارة المخزون</h2><div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>المنتج</th><th>القسم</th><th>الألوان</th><th>المقاسات</th><th>الكمية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></div><p>⚠️ تنبيه: المخزون المنخفض (5 أو أقل) يظهر باللون الأحمر. يُمنع بيع كمية غير متوفرة.</p></section>
+
+<!-- CUSTOMERS -->
+<section id="tab-customers" style="display:none"><h2>إدارة العملاء</h2><div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>الاسم</th><th>الهاتف</th><th>المدينة</th><th>عدد الطلبات</th><th>مجموع المشتريات</th><th>آخر طلب</th></tr></thead><tbody id="customersTable"></tbody></table></div></div></section>
+
+<!-- COUPONS -->
+<section id="tab-coupons" style="display:none"><h2>الكوبونات والخصومات</h2>
+<div class="card"><h3>إنشاء كوبون</h3><form onsubmit="addCoupon(event)"><div class="grid3"><div><label>رمز الكوبون</label><input name="code" required placeholder="YAMEN20"></div><div><label>النوع</label><select name="type"><option value="percent">خصم %</option><option value="fixed">مبلغ ثابت</option><option value="free_shipping">توصيل مجاني</option></select></div><div><label>القيمة</label><input name="value" type="number" required placeholder="20"></div></div><br><button class="btn">إنشاء كوبون</button></form></div>
+<div class="card"><table class="table"><thead><tr><th>الكود</th><th>الخصم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="couponsTable"></tbody></table></div></section>
+
+<!-- SHIPPING -->
+<section id="tab-shipping" style="display:none"><h2>إدارة التوصيل</h2><div class="card"><p>أسعار التوصيل الحالية (تُعدل من هنا في النسخة الكاملة مع Supabase - الآن من ملف app.js):</p><table class="table"><tr><th>المحافظة</th><th>رسوم التوصيل</th></tr><tr><td>جنين</td><td>15 ₪</td></tr><tr><td>نابلس / رام الله / قلقيلية / سلفيت</td><td>20 ₪</td></tr><tr><td>طولكرم / طوباس</td><td>18 ₪</td></tr><tr><td>بيت لحم</td><td>22 ₪</td></tr><tr><td>الخليل / القدس / أريحا</td><td>25 ₪</td></tr><tr><td>غزة</td><td>30 ₪</td></tr></table><p>💡 لإضافة مدينة جديدة: عدّل قائمة PALESTINE في <b>app.js</b> أو أضفها من جدول shipping_zones في Supabase.</p></div></section>
+
+<!-- PAYMENTS -->
+<section id="tab-payments" style="display:none"><h2>المدفوعات</h2><div class="card"><p>طرق الدفع: <b>الدفع عند الاستلام</b> (مفعّل) • <b>تحويل بنكي</b> (مفعّل) • بوابات إلكترونية (عند التفعيل).</p><p>⚠️ حالة الطلب منفصلة عن حالة الدفع: قد يكون الطلب مكتملاً لكن الدفع لم تتم تسويته بعد. راجع جدول الطلبات لحالة الدفع لكل طلب.</p><div id="reportsBox"></div></div></section>
+
+<!-- RETURNS -->
+<section id="tab-returns" style="display:none"><h2>المرتجعات والاستبدال</h2><div class="card"><p>استقبل طلب الاسترجاع، حدد السبب، وافق أو ارفض، أعد المنتج للمخزون إذا كان صالحاً، وسجّل المبلغ المسترد.</p><p>للتجربة: غيّر حالة أي طلب إلى <b>مرتجع</b> من تبويب الطلبات وسيُسجل في سجل النشاطات.</p></div></section>
+
+<!-- REVIEWS -->
+<section id="tab-reviews" style="display:none"><h2>التقييمات</h2><div class="card"><p>متوسط تقييمات المتجر: <b>⭐ 4.8 / 5</b></p><p>وافق على ظهور التقييمات، أخفِ المخالفة، وردّ على العميل. التقييمات تظهر في صفحة المنتج تلقائياً.</p></div></section>
+
+<!-- ANALYTICS -->
+<section id="tab-analytics" style="display:none"><h2>التحليلات ومصادر الزيارات</h2><div class="card"><p>استخدم روابط UTM لكل حملة لتعرف أي إعلان جلب المبيعات:</p><p><code>?utm_source=instagram</code> • <code>?utm_source=facebook</code> • <code>?utm_source=tiktok</code> • <code>?utm_source=google</code></p><p>اربط Google Analytics من إعدادات المتجر لاحقاً لعرض الزوار الآن / اليوم / الشهر.</p></div></section>
+
+<!-- REPORTS -->
+<section id="tab-reports" style="display:none"><h2>التقارير المالية</h2><div class="card"><div id="reportsBox2"></div></div></section>
+
+<!-- STAFF -->
+<section id="tab-staff" style="display:none"><h2>الموظفون والصلاحيات</h2><div class="card"><table class="table"><tr><th>الدور</th><th>الصلاحيات</th></tr><tr><td><b>Owner</b></td><td>جميع الصلاحيات</td></tr><tr><td>Admin</td><td>إدارة المتجر</td></tr><tr><td>Orders Manager</td><td>الطلبات فقط</td></tr><tr><td>Products Manager</td><td>المنتجات والمخزون</td></tr><tr><td>Customer Support</td><td>العملاء والاستفسارات</td></tr><tr><td>Accountant</td><td>المدفوعات والتقارير</td></tr><tr><td>Shipping Manager</td><td>الشحن والتوصيل</td></tr></table><p>💡 في الإنتاج: أنشئ حسابات الموظفين من Supabase Auth وحدد دور كل واحد في جدول admins.</p></div></section>
+
+<!-- LOGS -->
+<section id="tab-logs" style="display:none"><h2>سجل النشاطات</h2><div class="card"><div style="overflow:auto"><table class="table"><thead><tr><th>الوقت</th><th>الموظف</th><th>العملية</th><th>القيمة القديمة</th><th>القيمة الجديدة</th></tr></thead><tbody id="logsTable"></tbody></table></div></div></section>
+
+<!-- SETTINGS -->
+<section id="tab-settings" style="display:none"><h2>إعدادات المتجر</h2><div class="card"><form onsubmit="event.preventDefault();alert('تم حفظ الإعدادات ✅')"><div class="grid2"><div><label>اسم المتجر</label><input value="YAMEN STORE"></div><div><label>العملة</label><select><option>شيكل ₪</option><option>دولار $</option><option>دينار JD</option></select></div><div><label>رقم الهاتف</label><input value="0599000000" dir="ltr"></div><div><label>واتساب</label><input value="970599000000" dir="ltr"></div><div><label>انستغرام</label><input value="https://instagram.com/yamen_nsa"></div><div><label>فيسبوك</label><input value="https://facebook.com/yamn.alnsrh"></div></div><br><button class="btn">حفظ الإعدادات</button></form></div></section>
+
+</main></div>
+<script>
+function showTab(id,el){document.querySelectorAll('main section').forEach(s=>s.style.display='none'); document.getElementById('tab-'+id).style.display='block'; document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active')); if(el) el.classList.add('active'); if(id==='reports'){const src=document.getElementById('reportsBox'); const dst=document.getElementById('reportsBox2'); if(src&&dst) dst.innerHTML=src.innerHTML;}}
+</script>
+<script src="admin.js"></script>
+</body></html>

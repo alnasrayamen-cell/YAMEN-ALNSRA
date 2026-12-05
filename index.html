@@ -1,11 +1,103 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YAMENNASRA — Global Style</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAMEN STORE | متجر يامن - ملابس أطفال</title>
+<meta name="description" content="YAMEN STORE - ملابس أطفال وأزياء بجودة عالية، توصيل سريع لكل فلسطين، دفع عند الاستلام">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<div id="auth" class="auth"><div class="auth-photo"><b class="logo">YN<span>.</span></b><div><small>THE GLOBAL EDIT</small><h1>Find your<br><i>own</i> statement.</h1><p>Curated pieces. Global inspiration. Your signature style.</p></div><small>YAMENNASRA STUDIO · 2026</small></div><div class="auth-form"><b class="mobile-logo">YN<span>.</span> <small>YAMENNASRA</small></b><small class="eyebrow" id="authEyebrow">WELCOME BACK</small><h2 id="authTitle">Sign in to your world.</h2><p class="muted" id="authSub">Your next favorite look is waiting.</p><div class="tabs"><button id="loginTab" class="selected">Sign in</button><button id="registerTab">Create account</button></div><form id="authForm"><label id="nameWrap" hidden>Full name<input id="name" autocomplete="name" placeholder="Your full name"></label><label>Mobile number<input id="phone" type="tel" required placeholder="+970 5X XXX XXXX"></label><label>Password<input id="password" type="password" required minlength="8" placeholder="At least 8 characters"></label><label id="confirmWrap" hidden>Confirm password<input id="confirm" type="password" placeholder="Re-enter password"></label><p id="authError" class="error"></p><button class="primary full" id="authSubmit">Sign in ↗</button></form><p class="fine">By continuing, you agree to our Terms of Service and Privacy Policy.</p></div></div>
-<div id="store" hidden><div class="announcement" id="announcement">Complimentary shipping on orders over $150 ✦</div><header><button class="menu" id="menu">☰</button><a class="wordmark" href="#">YAMENNASRA<span>.</span></a><nav id="nav"><a href="#shop" data-cat="All">New arrivals</a><a href="#shop" data-cat="Women">Women</a><a href="#shop" data-cat="Men">Men</a><a href="#shop" data-cat="Accessories">Accessories</a><a href="#story">Our story</a></nav><div class="actions"><button id="searchBtn">⌕</button><button id="accountBtn">♙</button><button id="bagBtn">Bag <b id="bagCount">0</b></button></div></header>
-<main><section class="hero"><div class="hero-bg"></div><div class="hero-copy"><small>THE GLOBAL EDIT · 2026</small><h1>Wear the<br><i>unexpected.</i></h1><p>Distinctive essentials and considered pieces<br>for wherever life takes you.</p><a class="light-btn" href="#shop">Explore collection ↗</a></div><span class="hero-no">01 — 04</span></section><div class="ticker">DESIGNED TO BE DIFFERENT　✳　MADE FOR EVERYWHERE　✳　YOUR STYLE, YOUR STORY　✳</div>
-<section id="shop" class="section"><div class="section-title"><div><small class="eyebrow">CURATED FOR YOU</small><h2>Shop the collection<span>.</span></h2></div><a href="#shop" class="under">View all pieces ↗</a></div><div class="tools"><div id="chips" class="chips"><button class="chip selected" data-cat="All">All pieces</button><button class="chip" data-cat="Women">Women</button><button class="chip" data-cat="Men">Men</button><button class="chip" data-cat="Accessories">Accessories</button></div><div class="filters"><input id="search" placeholder="Search pieces..."><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div id="products" class="products"></div></section>
-<section id="story" class="editorial"><div class="editorial-photo"></div><div class="editorial-copy"><small class="eyebrow">MORE THAN A LABEL</small><h2>Style has<br>no borders.</h2><p>We bring together silhouettes, textures and ideas from around the world. Thoughtfully selected. Effortlessly worn.</p><a class="under" href="#shop">Discover our point of view ↗</a></div></section>
-<section class="newsletter"><small class="eyebrow">THE YN LETTER</small><h2>A little inspiration<br>in your inbox.</h2><form id="newsletter"><input type="email" required placeholder="Your email address"><button>Join us ↗</button></form><p id="newsMsg">New collections, considered edits and exclusive first looks.</p></section></main><footer><div><a class="wordmark" href="#">YAMENNASRA<span>.</span></a><p>Wear what moves you.</p></div><nav><a href="#shop">Shop</a><a href="#story">About</a><a href="mailto:hello@example.com">Contact</a><a href="admin.html">Admin</a></nav><small>© 2026 YAMENNASRA STUDIO · MADE FOR YOUR EVERYWHERE</small></footer></div>
-<div id="shade" class="shade"></div><aside id="cart" class="cart"><div class="cart-head"><h3>Your bag <small id="cartCount">(0)</small></h3><button id="closeCart">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div><span>Subtotal</span><b id="subtotal">$0.00</b></div><p>Shipping and taxes calculated at checkout.</p><button id="checkout" class="primary full">Continue to checkout ↗</button></div></aside>
-<div id="settingsShade" class="settings-shade"><section class="settings"><div class="cart-head"><div><small class="eyebrow">YOUR EXPERIENCE</small><h3>Preferences</h3></div><button id="closeSettings">×</button></div><label>Language<select id="language"><option value="en">English</option><option value="ar">العربية</option></select></label><label>Currency<select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>ILS</option><option>JOD</option></select></label><label>Appearance<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><button id="savePrefs" class="primary full">Save preferences</button><button id="signout" class="signout">Sign out</button></section></div><div id="toast" class="toast"></div><script src="app.js"></script></body></html>
+<div class="topbar">🚚 توصيل سريع لكل فلسطين | 🔥 خصم حتى <b>30%</b> على تشكيلة الأطفال | 💳 دفع عند الاستلام</div>
+<header>
+<a href="index.html" class="logo">YAMEN <span>STORE</span></a>
+<div class="search"><input id="searchInput" placeholder="ابحث عن منتج... فستان، طقم، حذاء" oninput="doSearch(this.value)"><button onclick="doSearch(document.getElementById('searchInput').value)">بحث</button></div>
+<div class="head-links">
+<a href="index.html">الرئيسية</a>
+<a href="#track">تتبع طلبي</a>
+<a href="admin-login.html">دخول الأدمن</a>
+<a href="#cart" class="cart-btn">🛒 سلة <span class="cart-count" id="cartCount">0</span></a>
+</div>
+</header>
+<nav class="nav">
+<a href="index.html" class="active">الرئيسية</a>
+<a href="#" onclick="setFilter('الكل',this);return false">كل المنتجات</a>
+<a href="#" onclick="setFilter('ملابس الأولاد',this);return false">ملابس الأولاد</a>
+<a href="#" onclick="setFilter('ملابس البنات',this);return false">ملابس البنات</a>
+<a href="#" onclick="setFilter('ملابس الأطفال الرضع',this);return false">الرضع</a>
+<a href="#" onclick="setFilter('الأحذية والإكسسوارات',this);return false">أحذية وإكسسوارات</a>
+<a href="#offers">العروض 🔥</a>
+</nav>
+
+<div class="hero">
+<div><span class="badge gold">تشكيلة جديدة 2026 👑</span><h1>أناقة أطفالك<br>تبدأ من هنا</h1><p>جودة عالية • أسعار منافسة • توصيل لجنين وكل فلسطين</p><br><a class="btn" href="#shop">تسوّق الآن</a> <a class="btn outline" href="#track">تتبع طلبك 📦</a></div>
+<div style="font-size:90px;text-align:center">🖤👑</div>
+</div>
+
+<div class="section"><h2>الأقسام الرئيسية</h2>
+<div class="cat-grid">
+<a class="cat" href="#" onclick="setFilter('ملابس الأولاد',this);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">👦<br>ملابس الأولاد</a>
+<a class="cat" href="#" onclick="setFilter('ملابس البنات',this);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">👧<br>ملابس البنات</a>
+<a class="cat" href="#" onclick="setFilter('ملابس الأطفال الرضع',this);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">👶<br>ملابس الرضع</a>
+<a class="cat" href="#" onclick="setFilter('الأحذية والإكسسوارات',this);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">👟<br>أحذية وإكسسوارات</a>
+</div></div>
+
+<div class="section" id="shop"><h2 id="offers">الأكثر مبيعاً 🔥 <span style="font-size:14px;font-weight:400">جرّب كوبون: <b>YAMEN10</b> خصم 10%</span></h2>
+<div class="filters">
+<button class="chip active" data-filter onclick="setFilter('الكل',this)">الكل</button>
+<button class="chip" data-filter onclick="setFilter('ملابس الأولاد',this)">أولاد</button>
+<button class="chip" data-filter onclick="setFilter('ملابس البنات',this)">بنات</button>
+<button class="chip" data-filter onclick="setFilter('ملابس الأطفال الرضع',this)">رضع</button>
+<button class="chip" data-filter onclick="setFilter('الأحذية والإكسسوارات',this)">أحذية</button>
+</div>
+<div class="grid" id="productsGrid"></div></div>
+
+<div class="section"><h2>لماذا YAMEN STORE؟</h2>
+<div class="cat-grid">
+<div class="cat">🚚<br>توصيل سريع<br><small>جنين وكل فلسطين</small></div>
+<div class="cat">🔄<br>استبدال سهل<br><small>خلال 7 أيام</small></div>
+<div class="cat">💳<br>دفع عند الاستلام<br><small>آمن ومريح</small></div>
+<div class="cat">⭐<br>تقييمات حقيقية<br><small>من عملائنا</small></div>
+</div></div>
+
+<div class="section"><h2>آراء العملاء ⭐⭐⭐⭐⭐</h2>
+<div class="box">“جودة ممتازة والتوصيل لجنين كان سريع جداً” - <b>أم محمد، جنين</b><br><br>“الأسعار أحسن من السوق والخامة بتجنن” - <b>سارة، نابلس</b><br><br>“طلبت لابني ووصلني بنفس اليوم، شكراً يامن” - <b>أبو أحمد، قباطية</b></div></div>
+
+<!-- السلة -->
+<div class="section" id="cart"><h2>سلة المشتريات 🛒</h2><div id="cartList"></div><h3>المجموع: <span id="cartTotal">0 ₪</span></h3><a class="btn" href="#checkout">إتمام الطلب ←</a></div>
+
+<!-- إتمام الطلب -->
+<div class="section" id="checkout"><h2>إتمام الطلب ✅</h2><div id="orderSuccess"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+<form class="form" onsubmit="placeOrder(event)">
+<label>الاسم الكامل *</label><input name="name" required placeholder="الاسم الثلاثي">
+<label>رقم الهاتف *</label><input name="phone" required placeholder="0599xxxxxx" dir="ltr">
+<label>رقم إضافي (اختياري)</label><input name="phone2" placeholder="0599xxxxxx" dir="ltr">
+<label>المحافظة *</label><select name="gov" id="gov" onchange="loadCities()" required><option value="">اختر المحافظة</option></select>
+<label>المدينة / القرية *</label><select name="city" id="city" onchange="renderCheckoutSummary()" required><option value="">اختر أولاً المحافظة</option></select>
+<label>المنطقة والشارع *</label><input name="area" required placeholder="الحي، الشارع، علامة مميزة">
+<label>ملاحظات للموصل</label><textarea name="notes" placeholder="أي ملاحظة..."></textarea>
+<label>طريقة الدفع</label><select name="payment"><option>الدفع عند الاستلام</option><option>تحويل بنكي</option></select>
+<label>كوبون الخصم</label><div style="display:flex;gap:8px"><input name="coupon" id="couponInput" placeholder="YAMEN10"><button type="button" class="btn outline" onclick="applyCoupon()">تطبيق</button></div>
+<input type="hidden" id="orderTotalHidden">
+<br><button class="btn" type="submit" style="width:100%">تأكيد الطلب ✅</button>
+</form>
+<div class="box" id="checkoutSummary"></div>
+</div></div>
+
+<!-- تتبع الطلب -->
+<div class="section" id="track"><h2>تتبع طلبك 📦</h2>
+<div class="form"><label>رقم الطلب</label><input id="trackId" placeholder="مثال: YM-1234"><label>رقم الهاتف</label><input id="trackPhone" placeholder="0599xxxxxx"><br><button class="btn" onclick="trackOrder()">تتبع الطلب</button></div>
+<div id="trackResult" style="margin-top:16px"></div>
+<div class="box" style="margin-top:14px;line-height:2.2">✅ تم استلام الطلب<br>✅ تم تأكيد الطلب<br>⏳ قيد التجهيز<br>📦 تم تسليم الطلب لشركة التوصيل<br>🚚 خرج للتوصيل<br>🎉 تم التسليم</div></div>
+
+<div class="section"><h2>تواصل معنا</h2><div class="box">📍 جنين - فلسطين<br>📱 واتساب: <a href="https://wa.me/970599000000">970599000000</a><br>📸 انستغرام: <a href="https://instagram.com/yamen_nsa">@yamen_nsa</a><br>🕐 ساعات العمل: 9ص - 10م</div></div>
+
+<footer class="footer">
+<div><b>YAMEN STORE</b><p style="color:#ccc">متجر أطفال وأزياء - جنين، فلسطين</p><p>📸 @yamen_nsa | 💬 واتساب</p></div>
+<div><b>روابط سريعة</b><a href="#shop">المتجر</a><a href="#track">تتبع الطلب</a><a href="#cart">السلة</a><a href="admin-login.html">لوحة الأدمن</a></div>
+<div><b>سياسات</b><a href="#" onclick="alert('الاستبدال خلال 7 أيام بشرط الحالة الأصلية');return false">الاستبدال والإرجاع</a><a href="#" onclick="alert('بياناتك محمية ولا تُشارك');return false">الخصوصية</a><a href="#" onclick="alert('التوصيل لجنين وكل فلسطين حسب المنطقة');return false">التوصيل</a></div>
+<div><b>تواصل</b><p style="color:#ccc">جنين - فلسطين<br>ساعات العمل: 9ص - 10م</p></div>
+</footer>
+<div id="productModal"></div>
+<script src="app.js"></script>
+</body></html>

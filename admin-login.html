@@ -1,2 +1,13 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Login - YAMENNASRA</title><link rel="stylesheet" href="admin.css"></head>
-<body class="admin-login-body"><div class="admin-card"><h1>YAMENNASRA 🕸️</h1><p>Admin Panel - Secure Login</p><input id="u" placeholder="Admin Username"><input id="p" type="password" placeholder="Admin Password"><button onclick="login()">Login to Dashboard →</button><p>Default: yamen / yamenms1</p><a href="index.html">← Back to Store</a></div><script>function login(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value; let saved=localStorage.getItem('yamen_admin_pass')||'yamenms1'; let savedUser=localStorage.getItem('yamen_admin_user')||'yamen'; if(u===savedUser&&p===saved){localStorage.setItem('yamen_admin_logged','1'); location.href='admin.html';} else alert('Wrong admin login');}</script></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دخول الأدمن | YAMEN STORE</title><link rel="stylesheet" href="admin.css"></head><body>
+<div class="login-wrap"><div class="login-box">
+<h1>YAMEN <span>STORE</span></h1><p style="color:#777">لوحة تحكم الأدمن 🔐</p>
+<div style="background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:12px;font-size:13px;text-align:right">للتجربة الآن:<br><b>اسم المستخدم:</b> admin<br><b>كلمة المرور:</b> 123456<br><small>غيّرها من admin.js قبل الإطلاق - واربط Supabase Auth للإنتاج</small></div>
+<form onsubmit="loginAdmin(event)" style="text-align:right">
+<label>اسم المستخدم</label><input id="u" required placeholder="admin">
+<label>كلمة المرور</label><input id="p" type="password" required placeholder="••••••">
+<br><button class="btn" style="width:100%">دخول لوحة التحكم →</button>
+</form><p id="msg" style="color:#dc2626"></p><a href="index.html">← العودة للمتجر</a>
+</div></div>
+<script>
+function loginAdmin(e){e.preventDefault(); const u=document.getElementById('u').value.trim(), p=document.getElementById('p').value; if(u==='admin'&&p==='123456'){localStorage.setItem('yamen_admin','المالك'); localStorage.setItem('yamen_admin_login','1'); location.href='admin.html';} else document.getElementById('msg').textContent='بيانات الدخول غير صحيحة';}
+</script></body></html>

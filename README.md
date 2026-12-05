@@ -1,26 +1,52 @@
-# YAMENNASRA Store — 7 files
+# YAMEN STORE — YAMEN-ALNSRA
 
-A responsive fashion storefront and a separate admin dashboard.
+متجر إلكتروني احترافي - ملابس أطفال | جنين - فلسطين
+رابط الموقع: https://alnasrayamen-cell.github.io/YAMEN-ALNSRA/
 
-## Included files
-1. `index.html` — storefront and sign-in / registration
-2. `style.css` — storefront design and responsive layout
-3. `app.js` — account demo, products, search, favorites, cart and preferences
-4. `admin.html` — admin dashboard
-5. `admin.css` — admin dashboard styling
-6. `admin.js` — product, category, order, customer and store management
-7. `README.md` — setup guide and limitations
+## الملفات (8 ملفات فقط - نفس الموجودة في الريبو)
 
-## Deploy to GitHub Pages
-Upload all seven files to the root of your repository's `main` branch. Open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then Save. Wait for the Pages workflow to complete successfully. The storefront is `index.html`; the admin dashboard is `admin.html`.
+| الملف | وظيفته |
+|---|---|
+| `index.html` | واجهة المتجر كاملة: الرئيسية، الأقسام، المنتجات، السلة، إتمام الطلب، تتبع الطلب |
+| `style.css` | تصميم المتجر - SHEIN Style |
+| `app.js` | منطق المتجر: منتجات، بحث، فلترة، سلة، كوبونات، طلبات، توصيل فلسطين |
+| `admin-login.html` | دخول الأدمن |
+| `admin.html` | لوحة الأدمن كاملة: طلبات، منتجات، مخزون، عملاء، كوبونات، توصيل، مدفوعات، مرتجعات، تقييمات، تحليلات، تقارير، موظفون، سجل نشاطات، إعدادات |
+| `admin.css` | تصميم لوحة الأدمن |
+| `admin.js` | منطق الأدمن: تغيير حالة الطلب، إضافة منتج، مخزون، كوبونات، تقارير، تصدير CSV |
+| `README.md` | هذا الملف |
 
-## Demo admin login
-Username: `storeadmin`  
-Password: `ChangeThis-2026!`
+## كيف ترفع التحديث؟
 
-Change the demo credentials in `admin.js` before sharing this demo. The admin gate is client-side only and is not secure.
+1. من صفحة الريبو اضغط **Add file > Upload files**
+2. ارفع الـ 8 ملفات (ستستبدل القديمة تلقائياً)
+3. اضغط **Commit changes**
+4. انتظر 1-2 دقيقة وافتح الموقع - سيتحدث تلقائياً
 
-## Important
-This is a front-end demo. Accounts, products, orders and settings are stored in the current browser's `localStorage`, so they are not shared across customers or devices. The demo stores passwords in browser storage and must not be used to collect real customer credentials or sensitive information. A real store needs a backend database, server-side authentication with hashed passwords, role-based admin permissions, secure APIs and a payment provider. The checkout records a local demo order; it does not process payments or arrange shipping.
+## دخول الأدمن (للتجربة)
 
-Product photos load from Unsplash and require an internet connection. Arabic preference switches the page direction to RTL; some marketing copy remains English in this starter.
+- افتح: `admin-login.html`
+- المستخدم: `admin`
+- كلمة المرور: `123456`
+- ⚠️ غيّرها من `admin.js` قبل الإطلاق الحقيقي
+
+## الكوبونات الجاهزة للتجربة
+
+- `YAMEN10` - خصم 10%
+- `WELCOME20` - خصم 20%
+- `FREEDEL` - توصيل مجاني
+
+## التوصيل - فلسطين
+
+المحافظة ← المدينة/القرية ← المنطقة
+جنين 15₪ | طولكرم/طوباس 18₪ | نابلس/رام الله/قلقيلية/سلفيت 20₪ | بيت لحم 22₪ | الخليل/القدس/أريحا 25₪ | غزة 30₪
+لتعديل الأسعار: عدّل `PALESTINE` في `app.js`
+
+## ربط Supabase (المرحلة القادمة)
+
+النسخة الحالية تعمل على المتصفح (localStorage) للتجربة الفورية.
+للإنتاج: أنشئ جداول products, orders, order_items, customers, coupons, shipping_zones في Supabase واربطها عبر Supabase JS + Auth + RLS. لا تضع Service Role Key في الموقع أبداً.
+
+## معادلة الربح
+
+صافي الربح = الإيرادات المحصلة − تكلفة المنتجات المباعة − المصاريف والرسوم والخصومات
