@@ -1,6 +1,25 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YAMEN STORE</title><link rel="stylesheet" href="style.css"><style>.wrap{padding:16px 4% 40px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid .card{min-width:0;width:100%}@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}.hero2{margin:14px 4%;border-radius:18px;background:linear-gradient(135deg,#111,#ff3e6c);color:#fff;padding:26px 22px}.hero2 h1{margin:0;font-size:30px}.hero2 p{margin:8px 0 0;opacity:.9}</style></head><body>
-<div class="topbar">سعر التوصيل: <span>70 شيكل للداخل</span> / <span>30 شيكل للقدس</span> / <span>20 شيكل ضفة</span></div>
-<header><a href="index.html" class="logo">YAMEN <span>STORE</span></a><div class="search"><input id="searchInput" placeholder="ابحث عن منتج..." oninput="doSearch(this.value)"><button onclick="doSearch(document.getElementById('searchInput').value)">بحث</button></div><div class="head-links"><a href="track.html">📦 تتبع الطلب</a><a href="checkout.html" class="cart-btn">🛒 سلة <span class="cart-count" id="cartCount">0</span></a></div></header>
-<div class="hero2"><h1>YAMEN STORE</h1><p>بدلات عملية ولادي وبناتي وبيبي</p></div>
-<div class="wrap"><h2 style="margin:0 0 14px">المنتجات</h2><div class="grid" id="productsGrid"></div></div>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAMEN STORE | متجر يامن</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announce">🔥 تشكيلة الشتاء الجديدة - خصم 20% + شحن مجاني فوق 200₪</div>
+<header><div class="logo">YAMEN <span>STORE</span></div>
+<input id="search" placeholder="دور على منتج... 🔍">
+<nav><a href="index.html">المتجر</a><a href="checkout.html">السلة 🛒 <b id="cartCount">0</b></a><a href="track.html">تتبع طلبي</a><a href="admin-login.html">أدمن ⚙️</a></nav></header>
+<section class="hero"><div><h1>أوعي بستايل يامن 👑</h1><p>هوديز، جينز، جاكيتات - جودة عالية وسعر على قد الإيد</p><button onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">تسوق الآن ↓</button></div><div class="hero-img">🧥👖🧢</div></section>
+<div class="filters">
+<button class="active" onclick="filterCat('الكل',this)">الكل</button>
+<button onclick="filterCat('هوديز',this)">هوديز</button>
+<button onclick="filterCat('تيشيرتات',this)">تيشيرتات</button>
+<button onclick="filterCat('جينز',this)">جينز</button>
+<button onclick="filterCat('جاكيتات',this)">جاكيتات</button>
+<button onclick="filterCat('بناطيل',this)">بناطيل</button>
+</div>
+<main id="grid"></main>
+<footer>YAMEN STORE © 2026 | واتساب: 0590000000 | انستغرام: @yamen_nsa</footer>
+<script src="app.js"></script>
+</body></html>
