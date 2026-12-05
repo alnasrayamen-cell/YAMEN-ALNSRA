@@ -62,36 +62,6 @@
 <div class="section"><h2>آراء العملاء ⭐⭐⭐⭐⭐</h2>
 <div class="box">“جودة ممتازة والتوصيل لجنين كان سريع جداً” - <b>أم محمد، جنين</b><br><br>“الأسعار أحسن من السوق والخامة بتجنن” - <b>سارة، نابلس</b><br><br>“طلبت لابني ووصلني بنفس اليوم، شكراً يامن” - <b>أبو أحمد، قباطية</b></div></div>
 
-<!-- السلة -->
-<div class="section" id="cart"><h2>سلة المشتريات 🛒</h2><div id="cartList"></div><h3>المجموع: <span id="cartTotal">0 ₪</span></h3><a class="btn" href="#checkout">إتمام الطلب ←</a></div>
-
-<!-- إتمام الطلب -->
-<div class="section" id="checkout"><h2>إتمام الطلب ✅</h2><div id="orderSuccess"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
-<form class="form" onsubmit="placeOrder(event)">
-<label>الاسم الكامل *</label><input name="name" required placeholder="الاسم الثلاثي">
-<label>رقم الهاتف *</label><input name="phone" required placeholder="0599xxxxxx" dir="ltr">
-<label>رقم إضافي (اختياري)</label><input name="phone2" placeholder="0599xxxxxx" dir="ltr">
-<label>المحافظة *</label><select name="gov" id="gov" onchange="loadCities()" required><option value="">اختر المحافظة</option></select>
-<label>المدينة / القرية *</label><select name="city" id="city" onchange="renderCheckoutSummary()" required><option value="">اختر أولاً المحافظة</option></select>
-<label>المنطقة والشارع *</label><input name="area" required placeholder="الحي، الشارع، علامة مميزة">
-<label>ملاحظات للموصل</label><textarea name="notes" placeholder="أي ملاحظة..."></textarea>
-<label>طريقة الدفع</label><select name="payment"><option>الدفع عند الاستلام</option><option>تحويل بنكي</option></select>
-<label>كوبون الخصم</label><div style="display:flex;gap:8px"><input name="coupon" id="couponInput" placeholder="YAMEN10"><button type="button" class="btn outline" onclick="applyCoupon()">تطبيق</button></div>
-<input type="hidden" id="orderTotalHidden">
-<br><button class="btn" type="submit" style="width:100%">تأكيد الطلب ✅</button>
-</form>
-<div class="box" id="checkoutSummary"></div>
-</div></div>
-
-<!-- تتبع الطلب -->
-<div class="section" id="track"><h2>تتبع طلبك 📦</h2>
-<div class="form"><label>رقم الطلب</label><input id="trackId" placeholder="مثال: YM-1234"><label>رقم الهاتف</label><input id="trackPhone" placeholder="0599xxxxxx"><br><button class="btn" onclick="trackOrder()">تتبع الطلب</button></div>
-<div id="trackResult" style="margin-top:16px"></div>
-<div class="box" style="margin-top:14px;line-height:2.2">✅ تم استلام الطلب<br>✅ تم تأكيد الطلب<br>⏳ قيد التجهيز<br>📦 تم تسليم الطلب لشركة التوصيل<br>🚚 خرج للتوصيل<br>🎉 تم التسليم</div></div>
-
-<div class="section"><h2>تواصل معنا</h2><div class="box">📍 جنين - فلسطين<br>📱 واتساب: <a href="https://wa.me/970599000000">970599000000</a><br>📸 انستغرام: <a href="https://instagram.com/yamen_nsa">@yamen_nsa</a><br>🕐 ساعات العمل: 9ص - 10م</div></div>
-
 <footer class="footer">
 <div><b>YAMEN STORE</b><p style="color:#ccc">متجر أطفال وأزياء - جنين، فلسطين</p><p>📸 @yamen_nsa | 💬 واتساب</p></div>
 <div><b>روابط سريعة</b><a href="#shop">المتجر</a><a href="#track">تتبع الطلب</a><a href="#cart">السلة</a><a href="admin-login.html">لوحة الأدمن</a></div>
